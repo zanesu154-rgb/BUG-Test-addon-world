@@ -1,0 +1,30 @@
+{
+  "role": "LFMC 历史会话索引的入口。行号只对 manifest.json 里的那份档案有效。",
+  "archive": {
+    "repo": "zanesu154-rgb/BUG-Test-addon-world",
+    "path": "The History(Important)/12_天际翻译插件修正.md",
+    "commit": "0261ab9b0228c0a6b3849ec02d0e9b2af9424be3",
+    "sha256": "c8fae9f9b2b05a983dd385e887ccbd93b080a90e49fb2035f11dd4b7ec18de13",
+    "readonly": true
+  },
+  "files": {
+    "manifest.json": "档案校验、消息和工具计数",
+    "messages.jsonl": "395 条消息的顺序、角色、行号、短预览",
+    "chapters.jsonl": "195 个用户回合",
+    "blocks.jsonl": "7612 个内容块",
+    "tool-pairs.jsonl": "2618 对 tool_use / tool_result",
+    "tool-errors.json": "32 次导出文件自带的 is_error",
+    "attachments.jsonl": "上传文件和图片的引用",
+    "topics.json": "主题标签。标签不是结论",
+    "lookup.py": "按主题、消息号或行号读取档案",
+    "build_index.py": "从只读档案重建索引",
+    "integrity-report.md": "第一阶段完整性报告",
+    "index-scheme.md": "索引怎么用",
+    "README.md": "使用说明"
+  },
+  "next": {
+    "decisions": "../decisions/",
+    "current_spec": "../current-spec/README.md",
+    "regression": "../regression/history-to-tests.md"
+  }
+}

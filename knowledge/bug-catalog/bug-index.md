@@ -49,7 +49,7 @@
 - 这条是普通百分号被转义两次。占位符序号混用是 B-LANG-02。已有 `%键` 被写进 lang 之后变成 `%%` 是 B-LANG-05。不要并成一条。
 - 当前：`pctArgs`、`pctPlain` 在 `src/util.js` 第 270–271 行。`source_has_logic`。测试约第 948–952 行。`test_covers`。`fixMixedPlaceholders` 属于 B-LANG-02，不是本条。
 
-### B-FP-07 六个装备槽位值的只读登记
+### B-FP-07 六个装备槽位值的只读登记（非确认缺陷，保护性记录）
 
 - 六个值是 Mainhand、Offhand、Head、Chest、Legs、Feet。消息 223 第 124656 行只写出 Mainhand 和 Offhand。`src/script.js` 第 54 行的注释写到 Head 后省略。
 - 直接出现在 B-FP-03 那三个调用参数里的字符串会跳过。出现在别的位置时，单个首字母大写的词仍能通过 `looksLikeText` 的 strict 规则（`src/util.js` 第 136 行），再由 `registerExact`（`src/script.js` 第 2552 行起）登记。脚本里的原文保留，显示时再查。这是只读登记。

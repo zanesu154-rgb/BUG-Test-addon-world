@@ -12,6 +12,10 @@
 - 索引里每个文件是什么、以后怎么查：[index-scheme.md](index-scheme.md)
 - 机器可读的计数和校验：`manifest.json`
 
+## 2026-11-22 的修复不在这份档案里
+
+正式产品基线 `a60e93369e43631f47e32b0aed450134a1e9eee6` 的字典路径身份和二次转换认领，写在 `knowledge/decisions/`、`knowledge/current-spec/`、`knowledge/regression/` 和 `knowledge/samples/registry.json`。那些记录引用本索引和原始档案，不改档案、不改本目录的消息、行号、JSONL 或 SHA-256。档案校验仍以 `manifest.json` 和 `integrity-report.md` 为准。
+
 ## 不要把历史回复当成现行规则
 
 档案里的助手正文、思考摘要、工具输出，都是 2026-11-07 到 2026-11-21（台北时间）当时的说法。用户后来否定过不少结论。查到一条历史说法时，先看它的 `channel` / `epistemic` 字段，再对照当前源码和测试。用户说「测过、正常」只证明那一次，不自动成为现在的规格。

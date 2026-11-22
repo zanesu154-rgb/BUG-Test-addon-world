@@ -15,6 +15,29 @@
         "asset": "ADDON_Bedrock.Reimagined.mcaddon",
         "identity": "user_confirmed",
         "note": "用户于 2026-11-22 确认该 Release 附件就是历史测试使用的基岩版重塑原包，不是相似版本或替代样本。"
+      },
+      "verification": {
+        "baseline": "a60e93369e43631f47e32b0aed450134a1e9eee6",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "prs": {
+          "151": {"state": "merged", "merge_commit": "e59fd1e49add3ee3a5f6aacf9858e717a9fc7d63", "subject": "多语言字典按文件和属性路径分配键"},
+          "152": {"state": "merged", "merge_commit": "a60e93369e43631f47e32b0aed450134a1e9eee6", "subject": "只回填译文时认回不超过 4 个字符且不含英文字母或数字的短记号"},
+          "150": {"state": "closed", "merged": false, "reason": "superseded。test/run-real-samples.js 随 #152 进入 main，与 #150 头部逐字节相同"}
+        },
+        "pack_unchanged": true,
+        "sha256_before": "1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9",
+        "sha256_after": "1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9",
+        "runner": "test/run-real-samples.js",
+        "exit_code": 2,
+        "exit_meaning": "没有 FAIL。退出码 2 只表示存在 UNCOVERED。UNCOVERED 不是 PASS，也不是 FAIL。",
+        "checks": {
+          "dictionary": {"status": "PASS", "detail": "4744/4744"},
+          "event-entity": {"status": "PASS"},
+          "short-variable": {"status": "PASS"},
+          "put-back-lang": {"status": "PASS", "preserved": 417010, "lost": 0, "changed": 0, "reassigned": 0},
+          "ascii-hud": {"status": "UNCOVERED"}
+        },
+        "public_synthetic_tests": {"command": "node test/run-tests.js", "pass": 287, "fail": 0, "skipped_private_world": 19}
       }
     }
   ]

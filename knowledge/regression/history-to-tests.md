@@ -28,3 +28,30 @@
 - `function flamethrower` 那种长变量名（消息 294）。限制在 `src/script.js` 第 2462 行。
 
 要补测试的话，另开产品仓库的分支。本文件不代替那个改动。
+
+## 2026-11-22 正式基线
+
+基线 `a60e93369e43631f47e32b0aed450134a1e9eee6`。合成测试和真实样本测试不是同一套结果。
+
+### 公开合成测试
+
+`node test/run-tests.js`：287 通过，0 失败，私人存档跳过 19 项。新增或在这一基线上对上本轮修复的检查：
+
+| 本轮问题 | 历史编号 | 合成测试 |
+| --- | --- | --- |
+| 相同英文、不同字典路径各自成键 | B-LANG-01 的后续 | 约第 1209 行起。同一条目各语言仍共用一键；重复处理不另开键 |
+| 只回填带短记号的译文 | B-WORLD-02 的后续 | 约第 1918–1967 行。重复句子不丢键、不错位；`getEquipment("Mainhand")` 保持原文 |
+
+### 真实样本
+
+入口 `test/run-real-samples.js`。它不在公开 Tests 工作流里。PR #150 关闭且未合并；这个文件随 PR #152 进入 `main`。样本、哈希和五项结果只登记在 `knowledge/samples/registry.json`。
+
+| 检查 | 基岩版重塑 1.0.6 |
+| --- | --- |
+| 多语言字典 | PASS，4744/4744 |
+| event entity | PASS |
+| 短变量 | PASS |
+| 二次转换译文迁移 | PASS。preserved 417010，lost 0，changed 0，reassigned 0 |
+| ASCII HUD | UNCOVERED |
+
+退出码 2。没有 FAIL。UNCOVERED 不记成 PASS。原包 SHA-256 转换前后都是 `1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9`。

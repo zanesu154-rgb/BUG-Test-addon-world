@@ -25,6 +25,7 @@
   "next": {
     "decisions": "../decisions/",
     "current_spec": "../current-spec/README.md",
-    "regression": "../regression/history-to-tests.md"
+    "regression": "../regression/history-to-tests.md",
+    "bug_catalog": "../bug-catalog/README.md"
   }
 }

@@ -21,13 +21,21 @@ python3 knowledge/history/lookup.py --archive "The History(Important)/12_天际�
 
 ## 证据标记
 
+一条记录可以同时带几个标记。用户说了现象，不等于用户确认了样包，也不等于用户确认修复已经生效。
+
 | 标记 | 含义 |
 | --- | --- |
-| `confirmed_by_user` | 用户明确描述现象、指出样包，或说自己测过 |
-| `observed_in_tool_output` | 档案里的工具输出直接显示。本目录很少用到原文输出，多数修复声明没有把输出再抄一遍 |
-| `confirmed_in_current_source` | 整理时在 `tianji-turn-addon` 源码或现有测试里看到对应实现 |
-| `historical_assistant_claim` | 只有当时助手的结论。包括「测试通过」「用某包重跑没变化」 |
-| `unresolved` | 样包对不上、用户没验证，或前后说法冲突 |
+| `user_confirmed_symptom` | 用户描述了看到的现象或贴出了出错的文本 |
+| `user_confirmed_sample` | 用户把这个现象归到某个样包或文件名 |
+| `historical_fix_claim` | 当时助手声明已经修复，或解释了原因和改法 |
+| `user_confirmed_fix` | 用户在修复之后说自己看到结果正常 |
+| `source_has_logic` | 整理时在 `tianji-turn-addon` 源码里看到对应逻辑。不表示测试覆盖了它 |
+| `test_covers` | 现有 `test/run-tests.js` 里有对应断言。不表示重新跑过，也不表示历史样包今天仍通过 |
+| `historical_assistant_claim` | 助手的其他结论，例如测试次数、重跑后「提取结果没变」 |
+| `observed_in_tool_output` | 档案里的工具输出直接显示 |
+| `unresolved` | 证据不足或前后说法冲突 |
+
+`confirmed_by_user` 和 `confirmed_in_current_source` 不再使用。前者分不清现象、样包和修复；后者把源码和测试算成一件事。
 
 `BUG-Test-addon-world/ADD-ON/` 和 `WORLD/` 里的 `notes.md` 是后来整理的 PR 列表，不是这份 Claude 档案。目录名和档案对得上时会写明；只在 notes 里出现、档案没写的对应，标 `unresolved`。
 

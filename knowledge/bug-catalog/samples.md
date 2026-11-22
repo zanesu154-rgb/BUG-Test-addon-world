@@ -18,9 +18,9 @@
 | 基岩版重塑 Bedrock Reimagined | `named_regression` | 消息 80，第 35044 行 `[附加包]基岩版重塑.mcaddon`；之后消息 183、185 又上传转换后和原版 | 消息 392 没有把它收成单一 Bug。它在后续几十个回合里被反复重转，助手多次说「提取结果没变」 | `ADD-ON/基岩版重塑 Bedrock Reimagined/`。档案没有核对文件夹里的文件哈希 |
 | 五号化合物 Compound V | `named_regression` | 消息 267，第 154375 行 `5号化合物模组.mcaddon`；消息 372、378 又上传 zip 和 UI | 消息 392 第 223517 行：正则和判断式 | `ADD-ON/五号化合物 Compound V/` |
 | YTAUN Skill Tree | `named_regression` | 消息 88 `技能树 1.mcaddon`（第 39644 行）；消息 90 第 41667 行原包 | 漏提取、职业列表、`or` 连接。用户没有在消息 392 再点名，但是同一包上连续修了多轮 | `ADD-ON/YTAUN Skill Tree/` |
-| 符文工艺 RuneCraft | `named_regression` | 消息 364，第 207823 行 `符文工艺.zip`。消息 362 用户说发错了 | 消息 392 第 223519 行：`hud.js` 和自定义 UI | `ADD-ON/符文工艺 RuneCraft/` |
+| 符文工艺 RuneCraft | `named_regression` | 消息 364，第 207823 行 `符文工艺.zip`。消息 362 第 207163 行先写了 HUD 被破坏，附件是另一份包 | 消息 392 第 223519 行：`hud.js` 和自定义 UI。消息 360 的 `scripts.zip` 是另一条 `%键` 问题，见 B-LANG-05，用户没有在消息 392 把它归到这个包 | `ADD-ON/符文工艺 RuneCraft/` |
 | 帕鲁工艺 PalCraft | `named_regression` | 消息 139 提到 PalCraft 的 `animation-data`。英文名还出现在消息 140、144 | 消息 392 第 223520 行：ASCII 不能提取。更早的 ASCII HUD 修复没有写出这个包名，见 `unresolved.md` | `ADD-ON/帕鲁工艺 PalCraft/` |
-| 破碎之径 Broken Path | `named_regression` | 消息 314，第 187007 行 `破碎之径.mcworld` | 消息 392 第 223522 行：summon。消息 314 当时报告的是第四关「后室」没生成 | `WORLD/破碎之径 Broken Path/` |
+| 破碎之径 Broken Path | `named_regression` | 消息 314，第 187007 行 `破碎之径.mcworld` | 消息 314 第 186996 行：盔甲架生成了，房间没有。消息 392 第 223522 行事后写成 summon。两句的证据范围见 B-WORLD-03 | `WORLD/破碎之径 Broken Path/` |
 | 后室 | `named_regression` | 消息 392 第 223523 行用户指定。消息 314 里的「后室」是破碎之径里的关卡，用户第 223521 行说两者不是同一个 | name= 同步，以及重复、无效包删除 | `WORLD/后室/`。和消息 216 的 `范例地图.zip` 是否同一张地图，见 `unresolved.md` |
 | Universe-467 | `named_regression` | 只在消息 392 第 223524 行出现这个名字 | 自定义 NPC | `ADD-ON/Universe-467/`。更早的 NPC 修复没有写出这个名字 |
 | 高级附魔台 Advanced Enchanting | `named_regression` | 消息 269，第 157073 行 `高级附魔台.mcaddon` | 消息 392 第 223525 行：槽位名称 | `ADD-ON/高级附魔台 Advanced Enchanting/` |
@@ -31,7 +31,7 @@
 
 | 样包 | 类别 | 证据 |
 | --- | --- | --- |
-| 范例地图 | `one_off` 但被多次复用 | 消息 216，第 120174 行 `范例地图.zip`。之后消息 219、225、241、245、247、249、254 继续用它看重复包、二次转换和误提取。用户没有在消息 392 给它单独命名 |
+| 范例地图 | `one_off` 但被多次复用 | 消息 216，第 120174 行 `范例地图.zip`。消息 222 第 124540 行只问 Mainhand 是不是误提取（B-FP-03）。函数命令是下一条助手补上的（B-FP-08）。六个槽位值的只读登记（B-FP-07）不是这条错误。之后消息 219、225、241、245、247、249、254 继续用它看重复包和二次转换。用户没有在消息 392 给它单独命名 |
 | Déesse UI | `one_off` | 消息 72 的两个 JSON，消息 78 第 33675 行 `Desse-UI-v1.3.96.mcpack`，消息 80 上传基岩版重塑时说上一个 UI 问题显示正常 |
 | Verity | `one_off` | 消息 19 起讨论它的 `s`/`v` 和正则。消息 27 第 12174 行 `Verity_i18n.mcaddon.zip` |
 | RPG++ | `one_off` | 消息 132 第 60733 行 `RPG 1.mcaddon`，消息 157 `RPG.mcaddon`，消息 362 `RPG.zip` |
@@ -47,7 +47,7 @@
 | `[转换]方可梦`、`[原始]方可梦` | 11 | 6222、6237 | 两个模组混在一次转换里 | `one_off` |
 | `测试世界.mctemplate` | 31 | 14791 | 告示牌、命令方块、成书、盔甲架、NPC | `fixture` |
 | `ancient_terror.json` | 52 | 25638 | Boss 血条字段 | `fixture` |
-| `Dlcraft_translation.zip` | 58 | 26974 | 脚本没被选中、传送石帮助、`%3` | `one_off` |
+| `Dlcraft_translation.zip` | 58 | 26974 | 脚本没被选中、传送石帮助。屏幕上的 `%3` 是 B-LANG-02，不是 `%键` 误提取 | `one_off` |
 | `extension_packs.json`、`compatibility.json` | 72 | 32835、32848 | JSON UI 表达式 | `one_off` |
 | `MythsAndMagic1.0.9.mcaddon` | 118 | 54296 | 隐藏物品、二次提取、配方提示 | `one_off` |
 | `2个示例.zip` | 139 | 62783 | 用户同时提到 PalCraft 的大数据文件 | `one_off` |

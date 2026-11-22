@@ -4,7 +4,7 @@
 
 | 样包 | Bug | 证据 |
 | --- | --- | --- |
-| 基岩版重塑 | B-MISS-03 的验证、B-FP-02、B-LANG-01、B-FP-05 的失败尝试 | 消息 80 第 35033 行是 `user_confirmed_fix`，确认的是上一个 UI 问题；消息 86–87 命令误提取；消息 81 多语言字典；消息 294 短变量误伤属于 B-FP-05，不是 B-FP-03。之后多次重转是 `historical_assistant_claim` |
+| 基岩版重塑 | B-MISS-03 的验证、B-FP-02、B-LANG-01、B-FP-05 的失败尝试 | 消息 80 第 35033 行是 `user_confirmed_fix`，确认的是上一个 UI 问题；消息 86–87 命令误提取；消息 81 多语言字典；消息 294 短变量误伤属于 B-FP-05，不是 B-FP-03。之后多次重转是 `historical_assistant_claim`。2026-11-22 的正式回归另见 `knowledge/samples/registry.json`：字典、event entity、短变量、二次转换是 PASS，ASCII HUD 是 UNCOVERED。UNCOVERED 不是 PASS |
 | 五号化合物 | B-FP-04 | 消息 267 上传，消息 268 报 2288 条，消息 392 第 223517 行用户归类 |
 | YTAUN Skill Tree | B-MISS-02 | 消息 88、90 上传，消息 89 先否决，消息 95 改口 |
 | Déesse UI | B-MISS-03、B-LANG-04 | 消息 72–79；用户确认在消息 80，当时新上传的是基岩版重塑 |

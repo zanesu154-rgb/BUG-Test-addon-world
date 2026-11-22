@@ -15,7 +15,7 @@
 
 | 样包 | 类别 | 档案里第一次能对上的材料 | 用户指定的问题 | 文件夹 |
 | --- | --- | --- | --- | --- |
-| 基岩版重塑 Bedrock Reimagined | `named_regression` | 消息 80，第 35044 行 `[附加包]基岩版重塑.mcaddon`；之后消息 183、185 又上传转换后和原版 | 消息 392 没有把它收成单一 Bug。它在后续几十个回合里被反复重转，助手多次说「提取结果没变」 | `ADD-ON/基岩版重塑 Bedrock Reimagined/`。档案没有核对文件夹里的文件哈希 |
+| 基岩版重塑 Bedrock Reimagined | `named_regression` | 消息 80，第 35044 行 `[附加包]基岩版重塑.mcaddon`；之后消息 183、185 又上传转换后和原版 | 消息 392 没有把它收成单一 Bug。它在后续几十个回合里被反复重转，助手多次说「提取结果没变」 | `ADD-ON/基岩版重塑 Bedrock Reimagined/`。档案本身没有核对哈希。2026-11-22 登记的文件夹副本是 1.0.6，SHA-256 `1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9`，见 `knowledge/samples/registry.json`。正式回归结果也写在那里。助手说的「提取结果没变」仍只是历史声明 |
 | 五号化合物 Compound V | `named_regression` | 消息 267，第 154375 行 `5号化合物模组.mcaddon`；消息 372、378 又上传 zip 和 UI | 消息 392 第 223517 行：正则和判断式 | `ADD-ON/五号化合物 Compound V/` |
 | YTAUN Skill Tree | `named_regression` | 消息 88 `技能树 1.mcaddon`（第 39644 行）；消息 90 第 41667 行原包 | 漏提取、职业列表、`or` 连接。用户没有在消息 392 再点名，但是同一包上连续修了多轮 | `ADD-ON/YTAUN Skill Tree/` |
 | 符文工艺 RuneCraft | `named_regression` | 消息 364，第 207823 行 `符文工艺.zip`。消息 362 第 207163 行先写了 HUD 被破坏，附件是另一份包 | 消息 392 第 223519 行：`hud.js` 和自定义 UI。消息 360 的 `scripts.zip` 是另一条 `%键` 问题，见 B-LANG-05，用户没有在消息 392 把它归到这个包 | `ADD-ON/符文工艺 RuneCraft/` |

@@ -4,6 +4,8 @@
 
 「当前源码」指整理时看到的 `tianji-turn-addon`，约在 `f2c3165`（合并 PR #144 之后）的本地树。那次只读对照，没有改产品代码。现有测试指 `test/run-tests.js` 里已经存在的断言，不是这次新写的。源码里有逻辑记 `source_has_logic`，测试里有断言记 `test_covers`，两件事分开写。
 
+2026-11-22 的正式产品基线是 `a60e93369e43631f47e32b0aed450134a1e9eee6`。下面各条里标了这个日期的段落，才是对照这次合并结果补上的。更早的「当前」段落仍是 `f2c3165` 那次阅读，没有改写成新的行号。历史编号不重新编排。
+
 ## 误提取
 
 ### B-FP-01 方块命令被当成文本
@@ -18,6 +20,7 @@
 - 现象：基岩版重塑转换结果里有 `event entity @s`。
 - 材料：消息 86 第 38956 行用户粘贴该句。`user_confirmed_symptom`。包是消息 80 上传的基岩版重塑，这句本身没有再写包名。
 - 修复：消息 87 第 39021 行起补子命令表，PR #31。助手说重新转换后没有命令字符串。`historical_fix_claim`。用户没有复述游戏内结果。没有 `user_confirmed_fix`。
+- 2026-11-22：基岩版重塑 1.0.6 正式回归的 event entity 检查为 PASS，34 处调用保留。这是 `test/run-real-samples.js` 的回归证据，不是用户在游戏里复述的 `user_confirmed_fix`。
 - 当前：`SUBCOMMANDS` 仍在 `src/commands.js`。`source_has_logic`。测试约第 537–538 行。`test_covers`。
 
 ### B-FP-03 直接装备 API 参数被提取
@@ -40,7 +43,8 @@
 - 材料：消息 293 第 175630 行出现 `function flamethrower`，第 175641 行文件名是 `flamethrower.js`。`user_confirmed_symptom`。包名用户在消息 392 第 223527 行说不记得。样包归属 `unresolved`。这和 B-FP-08 的命令列表不是同一件事。
 - 修复：消息 294，PR #114。`historical_fix_claim`。
 - 失败：同一条消息第 175698 行，第一版把过短的变量名也当成命令，基岩版重塑里 4 条正常文字被误伤，随后收成「至少 4 个字符且只声明一次」。`historical_fix_claim`。
-- 当前：收紧后的规则在 `src/script.js` 第 2455–2462 行。`source_has_logic`。没有名为 flamethrower 的测试。没有 `test_covers`。
+- 当前：收紧后的规则在 `src/script.js` 第 2455–2462 行。`source_has_logic`。整理 `f2c3165` 时没有名为 flamethrower 的测试。没有把当时的 `test_covers` 补写回去。
+- 2026-11-22：基线 `a60e933` 的公开测试含 `function flamethrower` 与短变量句子的断言。基岩版重塑正式回归的短变量检查为 PASS。这不把消息 294 的助手声明升级成用户确认，也不改变样包归属仍是 `unresolved`。
 
 ### B-FP-06 `%%` 被转义两次
 
@@ -53,9 +57,13 @@
 
 - 六个值是 Mainhand、Offhand、Head、Chest、Legs、Feet。消息 223 第 124656 行只写出 Mainhand 和 Offhand。`src/script.js` 第 54 行的注释写到 Head 后省略。
 - 直接出现在 B-FP-03 那三个调用参数里的字符串会跳过。出现在别的位置时，单个首字母大写的词仍能通过 `looksLikeText` 的 strict 规则（`src/util.js` 第 136 行），再由 `registerExact`（`src/script.js` 第 2552 行起）登记。脚本里的原文保留，显示时再查。这是只读登记。
-- 这六个值被登记，可能是有意的兼容：同一个词有时显示给玩家，有时只用来比较。不得把它们写成必须删除的错误键。`source_has_logic`。
-- 没有针对这六个枚举值的测试。没有 `test_covers`。约第 1838 行的测试是小写 `head` / `chest` 拼进显示文字，不是这六个枚举值。
-- 档案里没有用户要求删除或保留这六个键。设计意图 `unresolved`。第 124656 行「以后都不会再出现」不能用来否定这里的登记。
+- 没有针对这六个大写枚举值的完整回归测试。没有 `test_covers`。约第 1838 行的测试是小写 `head` / `chest` 拼进显示文字，不是这六个枚举值。公开测试保留 `getEquipment("Mainhand")` 原文，确认的是直接装备参数不被改写。
+- 档案里没有用户要求删除或保留这六个键。第 124656 行「以后都不会再出现」只覆盖直接 API 参数，不能用来否定其他位置的登记。
+- 2026-11-22 证据等级：
+  - 机制行为已确认。六个值在非直接装备 API 参数的位置，可以由通用扫描登记为只读映射；原始脚本字面量不因此被改写。`source_has_logic`。
+  - 兼容性风险已确认。直接删除这些登记，可能使其他附加包里通过运行时显示路径展示槽位名的文本失去翻译能力。
+  - 跨样本必要性尚未验证。没有逐个确认其他附加包实际使用了这些显示路径。
+- 因此 B-FP-07 是保护性兼容记录，不是已经确认的产品缺陷。设计意图没有被用户原话确认，证据等级仍不是 `user_confirmed_fix`。现阶段保留现有行为，不要求删除登记。以后若出现实际误提取或兼容问题，按具体样包和游戏内证据单独判断。PR #151、#152 都没有改这条。
 
 ### B-FP-08 命令列表里的函数名
 
@@ -145,6 +153,7 @@
 - 材料：消息 108–113，PR #44。消息 224–225 用范例地图模拟三种放法，第 126220 行助手说 5929 条没丢，并写明没进游戏。`historical_fix_claim`。没有 `user_confirmed_fix`。
 - 复发：消息 231 的说话人键是同一条「旧包再转一次」链上的另一个坑，见 B-CMD-01。
 - 当前：`src/pipeline.js` 约第 1037–1050 行保留已有译文，硬编码的 manifest 名称优先于旧的 `pack.name`。`source_has_logic`。测试约第 1506–1520、204–213 行。`test_covers`。
+- 2026-11-22 后续，同一编号，不另编：只回填译文时，短记号让旧键认领失败，译文错位或被删。根因和认领规则见 `knowledge/decisions/compatibility.md`。PR [#152](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/152) 已合并，提交 `a60e93369e43631f47e32b0aed450134a1e9eee6`。没有放宽原有断言。基岩版重塑正式回归的二次转换是 PASS：preserved 417010，lost 0，changed 0，reassigned 0。这是回归入口的结果，不把消息 225 的 5929 条模拟改写成用户进游戏确认。
 
 ### B-WORLD-03 破碎之径：房间没生成，以及 summon 同步
 
@@ -183,6 +192,7 @@
 - 现象：基岩版重塑用字典一次性返回多国文本，工具不认识。
 - 材料：消息 80 的包。消息 81 第 35198 行 PR #28。`historical_fix_claim`。
 - 更早：Verity 的 `s`/`v` 在消息 19–28，PR #8 修的是上一版改坏的键，不是同一套字典。不要并成一个 Bug。
+- 2026-11-22 后续，同一编号，不另编：字典已经被识别之后，相同英文、不同属性路径仍被并进一把键，后写的译文丢失。PR [#151](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/151) 已合并，提交 `e59fd1e49add3ee3a5f6aacf9858e717a9fc7d63`。规则见 `knowledge/decisions/extraction.md`。基岩版重塑正式回归的多语言字典是 PASS，4744/4744。原先 485 组没有共用正确的键，修复后缺失 0。`Normal` 分成两把键：atlas 一侧是 `Обычный` / `普通`，performance 一侧是 `Обычная` / `正常`。这不把消息 81 的历史声明改写成用户确认。
 
 ### B-LANG-02 占位符序号混用
 

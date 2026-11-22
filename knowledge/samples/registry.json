@@ -1,0 +1,21 @@
+{
+  "samples": [
+    {
+      "id": "bedrock-reimagined",
+      "name": "基岩版重塑 Bedrock Reimagined",
+      "filename": "ADDON_Bedrock.Reimagined.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/基岩版重塑 Bedrock Reimagined/ADDON_Bedrock.Reimagined.mcaddon",
+      "size": 88057900,
+      "sha256": "1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9",
+      "version": "1.0.6",
+      "version_source": "包内 bp0/manifest.json header.version [1, 0, 6] 与 rp0/manifest.json header.version \"1.0.6\"",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "release": "Sample",
+        "asset": "ADDON_Bedrock.Reimagined.mcaddon",
+        "identity": "user_confirmed",
+        "note": "用户于 2026-11-22 确认该 Release 附件就是历史测试使用的基岩版重塑原包，不是相似版本或替代样本。"
+      }
+    }
+  ]
+}

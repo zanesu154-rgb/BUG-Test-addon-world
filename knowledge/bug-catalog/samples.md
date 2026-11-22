@@ -1,0 +1,66 @@
+# 样包清单
+
+只收录档案里出现过上传标题，或用户后来点名的材料。仓库文件夹是后来放进去的副本，本表不把它的存在当成「当时测过」。
+
+类别：
+
+- `named_regression`：用户在消息 392 第 223517–223526 行把这个名字和一个问题绑在一起，或这个包在多个回合里被反复拿来对比。
+- `one_off`：为了某一个问题上传，之后没有再被用户指定为长期样本。
+- `fixture`：当时做出来的小测试材料，不是别人的附加包。
+- `mentioned`：对话里点到名字，但没有单独上传，或上传和问题对不上。
+
+## 用户点名、值得留作核心样本
+
+这些名字出现在消息 392。用户是在整理样包仓库时做的归类，不是当时第一次发现 Bug 的那条消息。第一次发现在更早的消息里。
+
+| 样包 | 类别 | 档案里第一次能对上的材料 | 用户指定的问题 | 文件夹 |
+| --- | --- | --- | --- | --- |
+| 基岩版重塑 Bedrock Reimagined | `named_regression` | 消息 80，第 35044 行 `[附加包]基岩版重塑.mcaddon`；之后消息 183、185 又上传转换后和原版 | 消息 392 没有把它收成单一 Bug。它在后续几十个回合里被反复重转，助手多次说「提取结果没变」 | `ADD-ON/基岩版重塑 Bedrock Reimagined/`。档案没有核对文件夹里的文件哈希 |
+| 五号化合物 Compound V | `named_regression` | 消息 267，第 154375 行 `5号化合物模组.mcaddon`；消息 372、378 又上传 zip 和 UI | 消息 392 第 223517 行：正则和判断式 | `ADD-ON/五号化合物 Compound V/` |
+| YTAUN Skill Tree | `named_regression` | 消息 88 `技能树 1.mcaddon`（第 39644 行）；消息 90 第 41667 行原包 | 漏提取、职业列表、`or` 连接。用户没有在消息 392 再点名，但是同一包上连续修了多轮 | `ADD-ON/YTAUN Skill Tree/` |
+| 符文工艺 RuneCraft | `named_regression` | 消息 364，第 207823 行 `符文工艺.zip`。消息 362 第 207163 行先写了 HUD 被破坏，附件是另一份包 | 消息 392 第 223519 行：`hud.js` 和自定义 UI。消息 360 的 `scripts.zip` 是另一条 `%键` 问题，见 B-LANG-05，用户没有在消息 392 把它归到这个包 | `ADD-ON/符文工艺 RuneCraft/` |
+| 帕鲁工艺 PalCraft | `named_regression` | 消息 139 提到 PalCraft 的 `animation-data`。英文名还出现在消息 140、144 | 消息 392 第 223520 行：ASCII 不能提取。更早的 ASCII HUD 修复没有写出这个包名，见 `unresolved.md` | `ADD-ON/帕鲁工艺 PalCraft/` |
+| 破碎之径 Broken Path | `named_regression` | 消息 314，第 187007 行 `破碎之径.mcworld` | 消息 314 第 186996 行：盔甲架生成了，房间没有。消息 392 第 223522 行事后写成 summon。两句的证据范围见 B-WORLD-03 | `WORLD/破碎之径 Broken Path/` |
+| 后室 | `named_regression` | 消息 392 第 223523 行用户指定。消息 314 里的「后室」是破碎之径里的关卡，用户第 223521 行说两者不是同一个 | name= 同步，以及重复、无效包删除 | `WORLD/后室/`。和消息 216 的 `范例地图.zip` 是否同一张地图，见 `unresolved.md` |
+| Universe-467 | `named_regression` | 只在消息 392 第 223524 行出现这个名字 | 自定义 NPC | `ADD-ON/Universe-467/`。更早的 NPC 修复没有写出这个名字 |
+| 高级附魔台 Advanced Enchanting | `named_regression` | 消息 269，第 157073 行 `高级附魔台.mcaddon` | 消息 392 第 223525 行：槽位名称 | `ADD-ON/高级附魔台 Advanced Enchanting/` |
+| 遗落之旅 Forsaken Odyssey | `named_regression` | 消息 281，第 168395 行 `遗落之旅 1.mcaddon`。战利品表成书的原文例子在消息 232，当时还没上传这个包 | 消息 392 第 223526 行：loot table 书页 | `ADD-ON/遗落之旅 Forsaken Odyssey/` |
+| Night of restlessness | `named_regression` | 只在消息 392 第 223518 行出现 | 单独问号，以及 spawn_point 动作栏 | `WORLD/Night of restlessness/`。标点和 spawn_point 的原始消息没有写出这个地图名 |
+
+## 反复使用、但不是消息 392 那张清单
+
+| 样包 | 类别 | 证据 |
+| --- | --- | --- |
+| 范例地图 | `one_off` 但被多次复用 | 消息 216，第 120174 行 `范例地图.zip`。消息 222 第 124540 行只问 Mainhand 是不是误提取（B-FP-03）。函数命令是下一条助手补上的（B-FP-08）。六个槽位值的只读登记（B-FP-07）不是这条错误。之后消息 219、225、241、245、247、249、254 继续用它看重复包和二次转换。用户没有在消息 392 给它单独命名 |
+| Déesse UI | `one_off` | 消息 72 的两个 JSON，消息 78 第 33675 行 `Desse-UI-v1.3.96.mcpack`，消息 80 上传基岩版重塑时说上一个 UI 问题显示正常 |
+| Verity | `one_off` | 消息 19 起讨论它的 `s`/`v` 和正则。消息 27 第 12174 行 `Verity_i18n.mcaddon.zip` |
+| RPG++ | `one_off` | 消息 132 第 60733 行 `RPG 1.mcaddon`，消息 157 `RPG.mcaddon`，消息 362 `RPG.zip` |
+| 轻松建造 | `one_off` | 消息 271、277 上传 mcaddon，消息 368 再上传 zip |
+| Saiyan Block | `one_off` | 消息 283，第 169818 行 |
+| UtilityCraft | `mentioned` | 消息 244 第 133174 行标题是 `__bundle.js`。用户正文说这是 UtilityCraft。消息 391 又提到名字 |
+
+## 单次材料
+
+| 上传标题 | 消息 | 行号 | 当时在看什么 | 类别 |
+| --- | --- | --- | --- | --- |
+| `tianji-turn-addon-main.zip` | 1 | 26 | LFMC 自己的初始代码 | `fixture` |
+| `[转换]方可梦`、`[原始]方可梦` | 11 | 6222、6237 | 两个模组混在一次转换里 | `one_off` |
+| `测试世界.mctemplate` | 31 | 14791 | 告示牌、命令方块、成书、盔甲架、NPC | `fixture` |
+| `ancient_terror.json` | 52 | 25638 | Boss 血条字段 | `fixture` |
+| `Dlcraft_translation.zip` | 58 | 26974 | 脚本没被选中、传送石帮助。屏幕上的 `%3` 是 B-LANG-02，不是 `%键` 误提取 | `one_off` |
+| `extension_packs.json`、`compatibility.json` | 72 | 32835、32848 | JSON UI 表达式 | `one_off` |
+| `MythsAndMagic1.0.9.mcaddon` | 118 | 54296 | 隐藏物品、二次提取、配方提示 | `one_off` |
+| `2个示例.zip` | 139 | 62783 | 用户同时提到 PalCraft 的大数据文件 | `one_off` |
+| `报错.zip`、`遗漏.zip`、`scripts.zip` | 143、145、147 | 67932、69858、70655 | 提取报错、未映射、行为包脚本 | `one_off`。文件名不是包名 |
+| `Hypixel-Pocket-ALPHA-Summer.mcworld` | 175 | 91498 | `/me` 和告示牌截断 | `one_off` |
+| `how_to_play_screen.json` | 257 | 144728 | UI 表格漏提取 | `one_off` |
+| `误提取.log`、`main.js` | 234、236 | 130716、131292 | 误提取日志和一个大脚本 | `one_off` |
+| `flamethrower.js` | 293 | 175641 | `function flamethrower` 被提取 | `one_off`。用户消息 392 说不记得是哪个包 |
+| `更好的结构.mcaddon` | 297 | 177106 | 调试输出和 HUD | `one_off` |
+| `GetOut_v7.0.mcworld` | 324 | 190353 | `t is not a function` | `one_off` |
+| `阈限.mcworld` | 340 | 195245 | `Cannot read properties of null` | `one_off` |
+| `远古饰品.mcaddon` 及后续 zip | 358、366 | 202670、208584 | manifest 多一个 `}`、Lore、槽位 | `one_off` |
+| `沉浸式工作台.mcaddon`、`沉浸式合成工具V1.2 BETA.mcaddon` | 382、384 | 221591、221964 | 转换后右图显示异常；384 是删了贴图的原版 | `one_off` |
+| `塞尔达传说_untranslatable.csv` | 301 | 180142 | 多行译文导不进去 | `one_off`。消息 366 又把一条动作栏 `@s` 归到「塞尔达传说：时之笛」 |
+
+消息 392 第 223527 行：用户不记得「脚本函数名被误提取」是哪个包。不要把 `flamethrower.js` 自动写成那个包的正式名字。

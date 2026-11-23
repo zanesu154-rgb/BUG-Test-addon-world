@@ -58,3 +58,10 @@
 正式基线 `a60e933` 的两处修复都没有改只读替换。技术逻辑、比较和拼接仍保留原字符串；玩家显示路径才查表。
 
 Mainhand、Offhand、Head、Chest、Legs、Feet 的证据等级见 B-FP-07，这里不另作结论。机制上，非直接装备 API 参数的位置可以由通用扫描登记为只读映射，原文字面量不被改写；直接删除有失去运行时显示翻译的风险。跨样本是否必要还没有验证。它是保护性兼容记录，不是已确认缺陷。现阶段保留登记，不要求删除。PR #151 和 #152 都没有改这条。公开测试保留 `getEquipment("Mainhand")` 原文，确认的是直接参数不被改写。
+
+## 2026-11-23 延后登记和整句优先级
+
+- [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/pipeline.js#L545-L563) 在普通脚本提取后处理 `deferredTopics`。相同脚本文本先复用 `ctx.dedupe` 的已有键，再向当前脚本的 `reg()` 写入映射。这保留了原始字符串和比较、拼接、查表行为。
+- `suffix` 和 `split` 为新分配使用独立键系列。可复用的已有键继续沿用。五号化合物的同模式 v102 对照中，旧键、原文及译文没有检测到修改、删除或重新分配。证据见 [回归记录](../regression/history-to-tests.md#2026-11-23-cv-归档基线)。
+- `ctx.uiCompared` 的流水线补查限定为延后的 `.split` 键。延后追加的 `reg()` 只补运行时映射，该追加过程不填 `localeBakeOf` 或 `bakeOf` 的烘焙表。
+- [CV-3B](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) 的 `one()` 在冒号拆分 `lv` 之前查 `cf.get(sf)`。没有整句命中的动态标签仍回退。其他先于这两步的阶段保留原顺序，因此完整原包回放中的 Shrink recovery 仍可能用已有标签和单位键完整翻译。

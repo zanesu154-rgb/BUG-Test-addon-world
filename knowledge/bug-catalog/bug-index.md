@@ -4,7 +4,7 @@
 
 「当前源码」指整理时看到的 `tianji-turn-addon`，约在 `f2c3165`（合并 PR #144 之后）的本地树。那次只读对照，没有改产品代码。现有测试指 `test/run-tests.js` 里已经存在的断言，不是这次新写的。源码里有逻辑记 `source_has_logic`，测试里有断言记 `test_covers`，两件事分开写。
 
-2026-11-22 的正式产品基线是 `a60e93369e43631f47e32b0aed450134a1e9eee6`。下面各条里标了这个日期的段落，才是对照这次合并结果补上的。更早的「当前」段落仍是 `f2c3165` 那次阅读，没有改写成新的行号。历史编号不重新编排。
+上一阶段的历史产品基线（2026-11-22）是 `a60e93369e43631f47e32b0aed450134a1e9eee6`。下面各条里标了这个日期的段落，才是对照这次合并结果补上的。更早的「当前」段落仍是 `f2c3165` 那次阅读，没有改写成新的行号。历史编号不重新编排。当前基线见[现行规格](../current-spec/README.md#2026-11-23-正式产品基线)。
 
 ## 误提取
 
@@ -257,3 +257,25 @@
 
 - 材料：消息 358。消息 359 第 202787 行：行为包 manifest 多一个 `}`，整个行为包被跳过。PR #135。`historical_fix_claim`。没有 `user_confirmed_fix`。
 - 用户随后又上传 UI zip（消息 366），问题不止 manifest 这一条。不要把后面的 Lore、槽位都算进 manifest 这一条。
+
+## 五号化合物 CV 专项追踪
+
+以下条目沿用归档稿的 CV 编号。既有 B-* 历史编号见上文。
+
+| 编号 | 现象 | 产品状态 | 公开测试 | 真实样本 | Minecraft 实机 |
+| --- | --- | --- | --- | --- | --- |
+| CV-2 | `Applies to:` 冒号主题漏译 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) 已合并 | CI PASS | PR 记录含五号化合物转换对照 | 归档稿汇总称已抽查。#163 单独验收记录 UNCOVERED |
+| CV-2 配套 | 打开精通手册触发 Watchdog | [#164](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/164) 已合并 | CI PASS | PR 记录含原包运行时回放 | 用户确认 #164 游戏内测试通过 |
+| CV-1 | `Depth` 等说明表后缀漏译 | [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) 已合并 | CI PASS | PR 记录含五号化合物三模式对照 | 用户确认局部验收完成 |
+| CV-3B | ASCII 奖励整句被冒号拆分 | [#166](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) 已合并 | CI PASS | PR 记录含五号化合物语言文件逐字节对照 | 用户确认游戏内审核通过 |
+| CV-3A-1 | 分号截断目标漏译，以及键引用、技术用途和 UI 保护 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) 已合并 | CI PASS，323／0／19 | 五号化合物三模式与基岩版重塑结果见回归记录，后者 ASCII HUD 为 UNCOVERED | UNCOVERED，资料未记录执行 |
+| CV-3A-2 | `- Goal:` 双句号 | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+| CV-4 | Learning Monitor 布局错乱及颜色重置切块吞行 | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+| CV-5 | 62 列折行后的匹配失败 | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+| CV-6 | 多行 `- Reward:` 的颜色重置切块匹配优先级 | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+| CV-1 补充 | 内联分支产生的 `Directions: 1` | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+| CV-2 模板变体 | Laser Eyes 的动态 range／damage 主题 | 归档稿列为待处理 | UNCOVERED | UNCOVERED | 归档稿转述截图，独立核验 UNCOVERED |
+
+归档稿转述用户于 2026-11-23 随机抽查时没有发现 CV 系列以外的新问题。这个结论限于稿件描述的抽查路径。截图及抽查范围的独立核验为 UNCOVERED。
+
+[回归证据](../regression/history-to-tests.md#2026-11-23-cv-归档基线) · [提交台账](../current-spec/README.md#2026-11-23-正式产品基线)

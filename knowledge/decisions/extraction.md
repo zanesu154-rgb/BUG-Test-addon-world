@@ -72,3 +72,13 @@
 | 293–294 | 175630、175698 | 用户 / 助手 | 常量命令；短变量名的失败尝试 |
 
 回查原文用 `knowledge/history/lookup.py --message <编号>`。不要整份读入。
+
+## 2026-11-23 CV 系列的结构化提取
+
+- CV-2 通过升级配置的 AST 结构识别冒号主题。数组中相同 `stat` 按首项处理，延后分配避免跨文件抢占已有键。动态拼接模板变体仍列为待处理。
+- CV-1 要求 `const` 说明表至少有四个字符串属性，其中至少六成通过 strict 检查。识别 `Object.entries()` 循环中对解构值执行的占位符替换，只登记实际包含该占位符的首字母大写后缀键。用独立 `suffix` 系列登记，例子包括 Depth、Distance、Ticks、Rings 和 Rise。
+- CV-3A-1 以词法作用域解析动态标识符索引到 `const` 对象字面量，识别 `.split(";")[0]` 及可达的 `??`／`||` 回退。文本表沿用四项和六成 strict 阈值。固定表键、后半段索引和可判定的不可达回退不触发整表登记。
+- CV-3A-1 用 `isSemiSplitTech()` 和 `looksLikeCommand()` 拒绝命令及技术位置，包括 `runCommand`／`runCommandAsync` 成员调用的首参和内部比较。保留同名的本地聊天函数。前缀还要通过 `NS.hasKeyRefs()` 和 `uiCompared` 保护，延续 B-LANG-05 和 UI 比较保护。新增规则使用现有的 `looksLikeText` 和 `looksLikeCommand`。
+- 五号化合物样本保留 243 个 `split` 键，包含 228 个未被 `common[event]` 覆盖的截断候选与 15 个覆盖项。归档稿记录保留全部键的决定，通用提取器不分析这个附加包特有的 `common[event]` 调用链。PR 初版回放了 30 条覆盖后输出和 32 个相关变体，启用或移除这 15 项时结果一致。直接查这些孤立前缀会命中新增登记，证据限于已回放的调用。
+
+合并和证据来源见 [正式基线](../current-spec/README.md#2026-11-23-正式产品基线)。

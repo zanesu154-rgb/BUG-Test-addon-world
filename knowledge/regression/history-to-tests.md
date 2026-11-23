@@ -1,5 +1,8 @@
 # 历史问题到现有测试
 
+- [当前正式基线（2026-11-23）](#2026-11-23-cv-归档基线) · `4d1acf0` · 323 通过、0 失败、19 项私人存档跳过。
+- [上一阶段历史基线（2026-11-22）](#2026-11-22-历史基线) · `a60e933` · 287 通过、0 失败、19 项私人存档跳过。
+
 这里不新增测试，也不改 `tianji-turn-addon` 的测试文件。下表只指出当前 `test/run-tests.js` 里已经能对上某次历史问题的检查。行号会随测试文件变动。
 
 历史助手说的「80 项通过」「146 项通过」没有对应到现在的测试数量。那些数字只留在 `decisions/`。
@@ -29,9 +32,9 @@
 
 要补测试的话，另开产品仓库的分支。本文件不代替那个改动。
 
-## 2026-11-22 正式基线
+## 2026-11-22 历史基线
 
-基线 `a60e93369e43631f47e32b0aed450134a1e9eee6`。合成测试和真实样本测试不是同一套结果。
+上一阶段的历史基线为 `a60e93369e43631f47e32b0aed450134a1e9eee6`。合成测试和真实样本测试不是同一套结果。
 
 ### 公开合成测试
 
@@ -55,3 +58,68 @@
 | ASCII HUD | UNCOVERED |
 
 退出码 2。没有 FAIL。UNCOVERED 不记成 PASS。原包 SHA-256 转换前后都是 `1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9`。
+
+## 2026-11-23 CV 归档基线
+
+### 公开合成测试
+
+`node test/run-tests.js` 在产品合并提交 `4d1acf048980f0c91c1547b2839f88ec91b381bc` 上为 **323 通过、0 失败、19 项私人存档跳过**。本次归档独立复跑该产品提交，另核验了 [main 的 Tests 状态](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45184904085) 和 [PR #167 的通过记录](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45179511928/job/137709380047)。后者的运行提交为 `c602b6a`，其文件树与合并提交一致。
+
+从历史基线 `a60e933` 的 287 到本次的 323，共净增 36 个断言。#163–#167 对应其中 20 项，其余 16 项来自期间更早的 PR。表中另外记录一项被替换的百分号断言。测试名与行号固定在本次产品基线。
+
+| 本轮问题 | 历史编号 | 合成测试 | 约在 |
+| --- | --- | --- | --- |
+| 新增 | [#154](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/154) | 沉浸式工作台：给玩家看的 Error 句子登记，throw 保持原文；开发者错误仍不登记 | [第 2288 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2288) |
+| 新增 | [#154](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/154) | └ 聊天栏带颜色码的错误句能对上 | [第 2293 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2293) |
+| 新增 | [#154](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/154) | └ 动作栏两段拼在一行时分别对上，物品名来自另一个文件 | [第 2294 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2294) |
+| 新增 | [#154](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/154) | └ 短句式只吃序号，不把后面的句子留在原文里 | [第 2298 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2298) |
+| 新增 | [#155](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/155) | 五号化合物：表单说明整句登记，短按钮名不吞后面的句子；§8 换成 §7 仍能对上 | [第 2384 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2384) |
+| 新增 | [#155](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/155) | └ 动作栏名字、技能、[READY] 按段翻译；比较用的技能名不被改写 | [第 2391 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2391) |
+| 新增 | [#155](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/155) | └ 目标句、人格按钮、升级说明的 Applies to 不再把说明留在原文里 | [第 2396 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2396) |
+| 新增 | [#156](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/156) | 五号化合物：目标句不被句号句式吞掉，按钮和“未解锁”按整句对上 | [第 2471 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2471) |
+| 新增 | [#156](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/156) | └ 单位、{x} 说明、罗马数字升级名不再留在原文里 | [第 2477 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2477) |
+| 新增 | [#156](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/156) | └ 表单里插值后面的百分号不写进带参数的译文 | [第 2483 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2483) |
+| 新增 | [#157](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/157) | 内部编号 _seconds / Push 不登记成句式；说明表键名 Pull、Push 能对上 | [第 2576 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2576) |
+| 更新原断言 | [#158](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/158) | 百分号：插值后面的 % 留在参数里；句子里其余的 % 不再写成 %%；已转义的 %% 不翻倍 | [第 1042 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L1042) |
+| 新增 | [#158](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/158) | 奖品说明去掉末尾的 · 300s 后能对上；奖励行里的 Luck 不再留在原文里 | [第 2531 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2531) |
+| 新增 | [#159](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/159) | 续页 (continued)、% learned、授权按钮和按列折行的档案正文能对上 | [第 2626 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2626) |
+| 新增 | [#160](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/160) | 学习监控保留换行，目标、档案折页、档案尾句和动作栏状态能对上 | [第 2697 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2697) |
+| 新增 | [#161](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/161) | 只放回译文的大系列按序号认领，不会逐条扫完整串 | [第 1966 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L1966) |
+| 新增 | [#162](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/162) | 长中文译文的大系列对齐不会逐格做词关联 | [第 1975 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L1975) |
+| 新增 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | CV-2：升级结构里的招式主题、Unlock 剥离与单词主题均被提取并在 Applies to 运行时翻译 | [第 2774 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2774) |
+| 新增 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | └ 反例：普通 Title: Description、同名普通函数、同 stat 后续项及含数字前缀不被额外拆分 | [第 2778 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2778) |
+| 新增 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | └ 键稳定性：已有 str 键与后续文件键不变，只放回译文时零错配 | [第 2815 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2815) |
+| 新增 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | └ 加载顺序无关：仅加载 masteryProfiles 时，跨文件复用的主题仍命中原键且无英文残留 | [第 2823 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2823) |
+| 新增 | [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | └ 仅有延后主题的脚本仍生成可登记的运行时 | [第 2829 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2829) |
+| 新增 | [#164](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/164) | 运行时：短句缺少后缀时不回溯，带颜色和数字的拼接文字仍按段翻译 | [第 410 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L410) |
+| 新增 | [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) | CV-1：说明模板表中的首字母大写后缀键 Depth/Distance/Ticks/Rings/Rise 均被提取并在 cover() 运行时翻译 | [第 2915 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2915) |
+| 新增 | [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) | └ 反例：未参与替换的同占位符说明表、普通配置、全大写常量及无占位符键不被误提取 | [第 2919 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2919) |
+| 新增 | [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) | └ v100 跨版本回填：本次提取、只放回旧译文的新原文及旧译文均沿用既有键 | [第 2948 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2948) |
+| 新增 | [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) | └ 键分配：直接与流水线延后模式使用相同的 suffix 键，回填后保持一致 | [第 2954 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L2954) |
+| 新增 | [#166](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) | CV-3B：ASCII 折叠的 → 奖励行优先命中整句译文，不被冒号拆分 lv 提前截胡 | [第 3005 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3005) |
+| 新增 | [#166](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) | └ 反例：整句未登记的动态数值标签 Damage: 20、Radius: 5、Radius: 5 blocks 仍正确回退翻译 | [第 3016 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3016) |
+| 新增 | [#166](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) | └ HUD：动态冒号标签之后登记的名称可折叠，颜色变化的完整状态行也优先整句 | [第 3034 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3034) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | CV-3A-1：经 .split(";")[0] 截取的目标短语被提取并在运行时完整翻译 | [第 3096 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3096) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ 反例：固定表键、不可达回退和取分号后半段不触发整表拆分 | [第 3100 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3100) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ v102 跨版本回填：旧键不变，新增短语使用独立 split 系列 | [第 3136 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3136) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ 带注释和括号的 \|\| 回退仍识别正确的外层绑定 | [第 3143 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3143) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ 反例：%键引用（含 %stats.total）不新增 split 键 | [第 3159 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3159) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ 反例：真实命令调用和内部比较排除，同名本地聊天函数保留 | [第 3193 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3193) |
+| 新增 | [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | └ 反例：uiCompared 保护不被 deferredTopics 绕过（Status is already active 保持原文） | [第 3218 行](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/test/run-tests.js#L3218) |
+
+### 真实样本
+
+以下是 [PR #167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) 文件树 `c602b6a` 的留存回归记录。本次归档核对了现存产物、原包身份和计数。没有重新启动私人样本转换。
+
+| 样本与方式 | 结果 | 证据 |
+| --- | --- | --- |
+| 五号化合物，完整原包首次转换 | 新增 243 个 `split` 键，17,370 个旧提取键保留。lost／changed／reassigned 均为 0 | 与固定 v102 `a533d5d` 的同模式产物比较 |
+| 五号化合物，只回填中文 | 新增同一批 243 个键，lost／changed／reassigned 均为 0 | 与同模式 v102 比较。相对首次输出，v102 已有的 139 条英文值变化清单一致 |
+| 五号化合物，同时回填中英文 | 新增同一批 243 个键，lost／changed／reassigned 均为 0 | 与同模式 v102 比较。相对首次输出，两种语言各缺失的 111 个相同键清单一致 |
+| 基岩版重塑 1.0.6，`test/run-real-samples.js` | 字典 4,744／4,744、event entity、短变量、只回填译文均 PASS。回填保留 441,254 条，lost／changed／reassigned 均为 0 | 原包 SHA-256 前后一致，ASCII HUD 为 UNCOVERED，退出码 2 |
+
+五号化合物对照采用从 v102 原文生成的带短记号合成译文。正式样本登记及基岩版重塑 2026-11-22 的历史验证见 [registry.json](../samples/registry.json)。私人回归独立复跑在本次归档范围内为 UNCOVERED。
+
+### Minecraft 实机
+
+归档稿与用户验收记录的覆盖范围见 [CV 专项追踪](../bug-catalog/bug-index.md#五号化合物-cv-专项追踪)。PR #167 的 Minecraft 实机为 UNCOVERED。公开套件或真实样本的 PASS 只覆盖各自执行的检查。

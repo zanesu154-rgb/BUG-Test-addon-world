@@ -39,6 +39,68 @@
         },
         "public_synthetic_tests": {"command": "node test/run-tests.js", "pass": 287, "fail": 0, "skipped_private_world": 19}
       }
+    },
+    {
+      "id": "compound-v",
+      "name": "五号化合物 Compound V",
+      "filename": "ADDON_Compound-V.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/五号化合物 Compound V/ADDON_Compound-V.mcaddon",
+      "size": 7599795,
+      "sha256": "202f534c16a8235a3819a451b3947fd5ee4bb6c2b20544664de1866d6c64f7af",
+      "version": "19.1.819",
+      "version_source": "包内 CompoundV-B/manifest.json 与 CompoundV-R/manifest.json 的 header.version 均为 [19, 1, 819]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "asset": "ADDON_Compound-V.mcaddon",
+        "note": "当前私库原包与 157c261 的 Git blob d3a76158beeb097444e82cd3f0d57378dafc16b7 一致。历史 Release 或早期上传的同一性为 UNCOVERED。"
+      },
+      "verification": {
+        "baseline": "4d1acf048980f0c91c1547b2839f88ec91b381bc",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "prs": {
+          "167": {
+            "state": "merged",
+            "merge_commit": "4d1acf048980f0c91c1547b2839f88ec91b381bc",
+            "subject": "CV-3A-1 分号截断目标短语和登记保护"
+          }
+        },
+        "runner": "Node.js NS.runPipeline 三模式对照，来源为 PR #167 c602b6a 与留存产物。对照基线 v102 a533d5d",
+        "exit_code": 0,
+        "exit_meaning": "三种转换均完成。各模式增量为同一批 243 个 split 键。本次归档的私人样本独立复跑为 UNCOVERED。",
+        "checks": {
+          "fresh": {
+            "status": "PASS",
+            "detail": "与同模式 v102 比较。17,370 个旧提取键保留",
+            "lost": 0,
+            "changed": 0,
+            "reassigned": 0
+          },
+          "put-back-zh": {
+            "status": "PASS",
+            "detail": "与同模式 v102 比较。历史 139 条英文变化清单一致",
+            "lost": 0,
+            "changed": 0,
+            "reassigned": 0
+          },
+          "put-back-en-zh": {
+            "status": "PASS",
+            "detail": "与同模式 v102 比较。历史中英共同缺失的 111 个键一致",
+            "lost": 0,
+            "changed": 0,
+            "reassigned": 0
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED",
+            "detail": "CV-3A-1 的实机执行未见记录"
+          }
+        },
+        "public_synthetic_tests": {
+          "command": "node test/run-tests.js",
+          "pass": 323,
+          "fail": 0,
+          "skipped_private_world": 19
+        }
+      }
     }
   ]
 }

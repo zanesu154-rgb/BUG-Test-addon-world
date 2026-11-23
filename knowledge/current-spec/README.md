@@ -2,11 +2,15 @@
 
 这里只写对照 `tianji-turn-addon` 源码或测试后仍然看得到的行为。历史对话里的说法，没有在下面出现，就不是现行规则。
 
-产品源码不在这个仓库。正式基线是 `main` 的 `a60e93369e43631f47e32b0aed450134a1e9eee6`（2026-11-22，合并 PR #152 之后；PR #151 的合并提交是 `e59fd1e`）。更早整理时的阅读点是 `f2c3165`。下面没有标日期的行号来自那次阅读。标了 2026-11-22 的行号来自 `a60e933`。源码以后变了，以代码为准，并改这里。
+当前正式产品基线为 `4d1acf048980f0c91c1547b2839f88ec91b381bc`，公开测试为 **323 通过、0 失败、19 项私人存档跳过**。详见[当前正式产品基线](#2026-11-23-正式产品基线)。
 
-公开合成测试和真实样本测试分开。合成测试是 `node test/run-tests.js`：这一基线上 287 通过、0 失败，私人存档跳过 19 项。真实样本入口是 `test/run-real-samples.js`。基岩版重塑 1.0.6 的五项结果在 `knowledge/samples/registry.json`。入口退出码 2 只表示 ASCII HUD 未覆盖。未覆盖不是通过，也不是失败。
+## 2026-11-22 历史快照
 
-| 现在的代码在做什么 | 位置 | 历史记录只作背景 |
+产品源码不在这个仓库。上一阶段的产品基线是当时 `main` 的 `a60e93369e43631f47e32b0aed450134a1e9eee6`（2026-11-22，合并 PR #152 之后；PR #151 的合并提交是 `e59fd1e`）。更早整理时的阅读点是 `f2c3165`。下面没有标日期的行号来自那次阅读。标了 2026-11-22 的行号来自 `a60e933`。源码以后变了，以代码为准，并改这里。
+
+公开合成测试和真实样本测试分开。合成测试是 `node test/run-tests.js`：该历史基线上 287 通过、0 失败，私人存档跳过 19 项。真实样本入口是 `test/run-real-samples.js`。基岩版重塑 1.0.6 的五项结果在 `knowledge/samples/registry.json`。入口退出码 2 只表示 ASCII HUD 未覆盖。未覆盖不是通过，也不是失败。
+
+| 历史快照中的行为 | 位置 | 历史记录只作背景 |
 | --- | --- | --- |
 | 脚本分静态改写和运行时登记。登记不改写被比较的原字符串。2026-11-22 的字典路径和短记号认领都没有改这条 | `src/script.js` 第 1–11、2552、832 行 | `decisions/readonly-replacement.md`。六个装备槽位值仍是 B-FP-07 的只读登记，不是误提取 |
 | 字典条目按文件和属性路径分配键。同一路径的各语言共用一把键。不同路径即使英文相同也分开。平行字段和普通句子仍用脚本级去重 | 2026-11-22，`src/script.js` 第 503、541、2424–2426 行。公开测试约第 1209 行 | `decisions/extraction.md`。PR #151，`e59fd1e` |
@@ -27,3 +31,25 @@
 | 模板残留语言条目默认可删 | `removeJunkLang: true`，`src/lang-blacklist.js`。测试约第 401–413 行 | 消息 150。条数以文件为准，不以历史的 181 为准 |
 
 没有放进来的例子：消息 2 的测试次数、消息 59 对更新版 `setLore` API 的未知、消息 119 里「作者自写的隐藏物品名是否仍提取」的未决提问、消息 89 对 `or` 列表的限制。这些留在 `decisions/`。
+
+## 2026-11-23 正式产品基线
+
+这次归档的正式基线为 [`4d1acf048980f0c91c1547b2839f88ec91b381bc`](https://github.com/zanesu154-rgb/tianji-turn-addon/commit/4d1acf048980f0c91c1547b2839f88ec91b381bc)。归档时它是产品仓库 `main` 的 HEAD。上文保留 `a60e933` 和 `f2c3165` 的历史快照。仓库内版本为 `2026.11.23-102`，以该提交的 `index.html` 和中英文 CHANGELOG 为准。归档时 GitHub Tags 和 Releases 列表均为空。
+
+| PR | 主题 | 状态 | 最终 Head | Merge commit | 公开 CI |
+| --- | --- | --- | --- | --- | --- |
+| [#163](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/163) | CV-2 升级冒号主题 | 已合并 | `2850510d4f48fe2762300d2497ad5360000746f7` | `9615ba64b3fd93a08266d34214cdba5fffc3d7a7` | [1/1 通过](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45130700397/job/137545274768) |
+| [#164](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/164) | 精通手册 Watchdog | 已合并 | `40b7b79deab9ae445c4cb66fa258f24068c42e11` | `5f144d7c91b7daa809f63104c013ab29e7436b47` | [1/1 通过](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45140092951/job/137575647048) |
+| [#165](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/165) | CV-1 说明模板后缀 | 已合并 | `7bc8cafbdea78596c989ef666607d2832cb54940` | `f2cb086a665ce6b9bccd9a5b4defa1f6d5785bde` | [1/1 通过](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45143972670/job/137588575177) |
+| [#166](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) | CV-3B 折叠整句优先级 | 已合并 | `812699c63d11a9cd70bf23e6b637d46883362eaf` | `a533d5d7295bcf4b4d2de82103e50cf4c4bf215e` | [1/1 通过](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45151124736/job/137612481036) |
+| [#167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167) | CV-3A-1 分号前缀和登记保护 | 已合并 | `c602b6abc7496e955ab8d4836e456affb1f6bbb5` | `4d1acf048980f0c91c1547b2839f88ec91b381bc` | [1/1 通过](https://github.com/zanesu154-rgb/tianji-turn-addon/actions/runs/45179511928/job/137709380047) |
+
+| 新增行为 | 固定源码位置 |
+| --- | --- |
+| CV-2 从包含 `stat`、`label` 和 `value/event/target` 的升级配置结构登记冒号主题。延后分配时复用已有脚本键，并向当前脚本补登记 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L3138) · [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/pipeline.js#L545) |
+| 精通手册的分段匹配按前缀找候选，按字面片段顺序匹配，只翻译选中片段的参数 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L1150) |
+| CV-1 从实际参与占位符替换的说明表提取首字母大写的后缀键，使用独立 `suffix` 系列 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L3473) |
+| CV-3B 将 ASCII 折叠整句查表放在冒号拆分之前，动态名称登记后使折叠索引失效 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L1073) · [名称登记](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L1503) |
+| CV-3A-1 按词法作用域识别 `const` 文本表的动态索引和 `.split(";")[0]`，以独立 `split` 系列登记。保留技术用途、键引用和 UI 比较保护 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L3505) · [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/pipeline.js#L554) |
+
+基线公开测试为 **323 通过、0 失败、19 项私人存档跳过**。三类验证的来源和覆盖范围见 [回归记录](../regression/history-to-tests.md#2026-11-23-cv-归档基线) 与 [CV 专项追踪](../bug-catalog/bug-index.md#五号化合物-cv-专项追踪)。

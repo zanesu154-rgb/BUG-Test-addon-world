@@ -157,6 +157,34 @@ class Workflows(unittest.TestCase):
         self.assertTrue(any("Bug headings" in issue for issue in report["issues"]))
         self.assertTrue(any("Duplicate JSON" in issue for issue in report["issues"]))
 
+    def test_archive_malformed_nested_evidence_is_uncovered(self):
+        self.repo()
+        path = "knowledge/samples/registry.json"
+        self.write(path, '{"samples": []}\n')
+        base = self.commit()
+        sample = {"id": "sample", "path": "sample.bin", "version": "1", "size": 1, "sha256": "a" * 64}
+        cases = [
+            (None, 2, "UNCOVERED", "verification must be an object"),
+            ([], 2, "UNCOVERED", "verification must be an object"),
+            ({"checks": None}, 2, "UNCOVERED", "verification.checks must be an object"),
+            ({"checks": []}, 2, "UNCOVERED", "verification.checks must be an object"),
+            ({"checks": {"sample": None}}, 2, "UNCOVERED", "verification.checks.sample must be an object"),
+            ({"checks": {"sample": {}}}, 2, "UNCOVERED", "verification.checks.sample.status must be a string"),
+            ({"checks": {"sample": {"status": "UNKNOWN"}}}, 1, "FAIL", "verification.checks.sample.status"),
+            ({"checks": {"sample": {"status": "UNCOVERED"}}}, 0, "PASS", None),
+        ]
+        for verification, expected_code, status, message in cases:
+            with self.subTest(verification=verification):
+                row = dict(sample, verification=verification)
+                self.write(path, json.dumps({"samples": [row]}) + "\n")
+                code, report = self.archive(base, self.commit(), path)
+                self.assertEqual((code, report["status"]), (expected_code, status))
+                if message:
+                    self.assertIn(f"{path}:", report["issues"][0])
+                    self.assertIn(f"samples[sample].{message}", report["issues"][0])
+                else:
+                    self.assertEqual(report["issues"], [])
+
 
 if __name__ == "__main__":
     unittest.main()

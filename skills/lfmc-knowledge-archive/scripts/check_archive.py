@@ -96,6 +96,10 @@ def unique_object(pairs):
     return result
 
 
+class RegistryStructureError(ValueError):
+    """A malformed evidence field prevents verification."""
+
+
 def registry_ids(data):
     if not isinstance(data["samples"], list):
         raise ValueError("Registry samples must be an array")
@@ -112,9 +116,22 @@ def registry_ids(data):
         if row["id"] in ids:
             raise ValueError(f"Duplicate sample ID: {row['id']}")
         ids.add(row["id"])
-        for item in row.get("verification", {}).get("checks", {}).values():
-            if item["status"] not in ("PASS", "FAIL", "UNCOVERED"):
-                raise ValueError(f"Unknown evidence status for {row['id']}")
+        location = f"samples[{row['id']}].verification"
+        verification = row.get("verification", {})
+        if not isinstance(verification, dict):
+            raise RegistryStructureError(f"{location} must be an object")
+        checks = verification.get("checks", {})
+        if not isinstance(checks, dict):
+            raise RegistryStructureError(f"{location}.checks must be an object")
+        for name, item in checks.items():
+            field = f"{location}.checks.{name}"
+            if not isinstance(item, dict):
+                raise RegistryStructureError(f"{field} must be an object")
+            status = item.get("status")
+            if not isinstance(status, str):
+                raise RegistryStructureError(f"{field}.status must be a string")
+            if status not in ("PASS", "FAIL", "UNCOVERED"):
+                raise ValueError(f"Unknown evidence status at {field}.status: {status!r}")
     return ids
 
 
@@ -128,6 +145,7 @@ def check_archive(args):
     if whitespace.returncode not in (0, 2):
         raise ValueError(whitespace.stderr.strip() or "git diff --check did not run")
     issues = whitespace.stdout.splitlines()
+    uncovered = []
     allowed = set(args.allow)
     for path in paths:
         if (path not in allowed or not path.startswith("knowledge/") or path.startswith("knowledge/history/")
@@ -157,11 +175,13 @@ def check_archive(args):
                     if (set(before) - set(after) or len(after) != len(set(after))
                             or [i for i in after if i in before] != before):
                         issues.append("Existing Bug headings were removed, renumbered, reordered or duplicated")
+        except RegistryStructureError as exc:
+            uncovered.append(f"{path}: {exc}")
         except (KeyError, TypeError, ValueError) as exc:
             issues.append(f"{path}: {exc}")
     return {
-        "status": "FAIL" if issues else "PASS" if paths else "UNCOVERED",
-        "base": base, "head": head, "files": paths, "issues": issues,
+        "status": "FAIL" if issues else "UNCOVERED" if uncovered or not paths else "PASS",
+        "base": base, "head": head, "files": paths, "issues": issues + uncovered,
     }
 
 

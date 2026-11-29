@@ -279,3 +279,99 @@
 归档稿转述用户于 2026-11-23 随机抽查时没有发现 CV 系列以外的新问题。这个结论限于稿件描述的抽查路径。截图及抽查范围的独立核验为 UNCOVERED。
 
 [回归证据](../regression/history-to-tests.md#2026-11-23-cv-归档基线) · [提交台账](../current-spec/README.md#2026-11-23-正式产品基线)
+
+
+## 2026-11-29 已合并修复
+
+以下编号是这一档新增的。旧的 B-* 和 CV 编号没有改。证据等级见目录说明。源码位置对照产品 `4c920506d96a514b7f6b8393bc29e1195b9a69ca`，记 `CONFIRMED`。PR 里的回放、语言差异和测试计数这次没有重跑，记 `REPORTED`。Minecraft 实机一律 `UNCOVERED`。
+
+### B-ACHV-01 咒术回战成就标题里的 ACHV 路由标记
+
+- PR [#184](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/184)，Issue [#168](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/168) 已关闭。调查 Issue [#181](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/181) 已关闭。PR [#182](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/182) 已关闭且没有合并。
+- 现象：资源包用 `#title_text - 'ACHV'` 识别成就表单。`gui.title("ACHV§l Progress")` 被整段提取后，译文可能改掉或丢掉 `ACHV`。
+- 根因：路由标记和可见标题写在同一个字符串里。
+- 修复：确认接收者是原生 `ActionFormData` 时，输出把 `ACHV`、后面的格式码和可见正文拆开。lang 里只留可见正文。旧键只有能确认归属时才迁移。整段文字若还被标题以外的位置使用，或者可见正文和普通标题抢同一把旧键，就保持整段并警告。IDCARD、TITLE、ACHT、CHEAT 不动。
+- 范围：带 `ACHV` 路由标记的成就表单标题。不是所有大写前缀。
+- 回归：PR 报告 `test/achv-regressions.js` 56/56，公开套件 394 通过、0 失败、19 项私人存档跳过，`--acceptance` 18/18。`REPORTED`。
+- 样本：咒术回战原包 SHA-256 `474f39ee85bdf71a50858d9a1e8c67c192bfeb2e44780ac7a2721213b0efda9e`。PR 报告 fresh、仅中文、双语以及五轮回填只改 `script.phone_and_shop.title` 和两行脚本。旧译文是模拟的。这次归档重新计算了仓库内该文件的哈希，没有重跑转换。
+- 未覆盖：Minecraft 实机的路由、首显和刷新。真实用户语言包。动态拼接或带首尾格式码的源标题。无法证明接收者的调用。`UNCOVERED`。
+
+### B-ORE-01 载具工坊只读 Observable 的类型
+
+- PR [#186](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/186)，Issue [#169](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/169) 已关闭。
+- 现象：灯光设置等 Ore UI 只读文本仍显示英文。
+- 根因：只读 `ObservableString` 进了标题、标签、按钮或页眉，运行时类型仍是字符串，已有译文用不上。
+- 修复：只在导入和词法绑定能确认是 `CustomForm`，并且值确认只读、流入上述显示位置时，才改成 `ObservableUIRawMessage`。可写输入、逻辑枚举、比较值和无法确认的接收者保持原类型。
+- 范围：已确认的只读显示 Observable。不是所有 Observable，也不是普通字符串表单入口。
+- 回归：PR 报告公开套件 397 项通过、0 失败，Mandatory 6/6、Compatibility 6/6、Exploratory 3/3。`REPORTED`。
+- 样本：载具工坊 1.0.0，SHA-256 `4c2e480aa8ed5d7e47a8c84ed65ad7024925dceeae81c21328dc455a6fc981ad`。PR 报告只改 `Build Your Vehicle BP/scripts/rc_bv/main.js`。该文件不在这次核对的知识库树里，字节数未登记。
+- 未覆盖：Minecraft 实机首显和刷新。历史半汉化包。方法值、间接接收者和动态构造选项仍保守回退。`UNCOVERED`。
+
+### B-JS-01 条件表达式前缀被截出多余括号
+
+- PR [#204](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/204)，Issue [#188](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/188) 已关闭。
+- 现象：BTA6 转换后的队伍按钮生成多余右括号，`ball/items.js` 约第 944 列 85 无法解析。
+- 根因：`flattenConcat` 用操作数的源码区间截取动态前缀。条件表达式的节点范围不含外层括号，跨操作数截取时会把右括号夹进去。
+- 修复：前缀保留完整的加法 AST 节点，按完整表达式范围生成动态参数。前缀仍整体求值。
+- 范围：第一个字符串前面有多个操作数的拼接。PR 同时记录独立包 2.5.10 的一份已转换历史产物有同一处语法错误。
+- 回归：PR 报告公开套件 398 项通过、0 失败。新增用例在固定基线 `8aa0324` 上复现语法错误，在候选上通过。`REPORTED`。
+- 样本：PR 所称原始世界内嵌 BP/RP 的摘要是 `5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1`。这次归档对仓库文件 `WORLD/BTA6/WORLD_BTA6.mcworld` 重新计算，得到同一摘要，包内 manifest 为 2.7.0。没有把该世界再拆出单独的 BP/RP 压缩包后另算哈希。
+- 未覆盖：未经转换的独立版 2.5.10 原件，以及候选对那份原件的完整转换。Minecraft 实机的模块加载、按钮显示和删除。`UNCOVERED`。
+
+### B-CHAT-01 模拟玩家 sendMessage 跳过真实聊天
+
+- PR [#206](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/206)，Issue [#196](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/196) 已关闭。
+- 现象：开局通知、每日奖励、手机提示和偷车任务副标题仍是原文。
+- 根因：世界生成脚本声明了模拟玩家的 `sendMessage`。LFMC 把这个方法名当成全包冲突，真实玩家的聊天也被跳过。备用标题的箭头函数原样转发选项，直接写在调用里的选项对象才会被处理。
+- 修复：有原生 server 导入且发生这类冲突时，在输出处核验原生 `Player` 后再映射字符串。已确定的方括号前缀留成独立文本。已确认的备用路径上，直传普通选项的 `subtitle` 走既有映射。自定义接收者、已构造的 RawMessage 和作者钩子保持原路径。
+- 范围：上述已确认的聊天和备用副标题。不处理 #199 的行内模板，也不处理 #202 的作者 RawMessage 展平。
+- 回归：PR 报告公开套件 399 项通过、0 失败，其中 390 项强制检查和 9 项单列历史检查。这个 399 与后来 PR 报告的 394 不是同一口径。`REPORTED`。
+- 样本：同上，摘要 `5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1` 的 BTA6 2.7.0 世界文件。PR 报告 fresh、双语和仅中文的目标入口输出已有语言键。
+- 未覆盖：Minecraft 实机。BTA6 2.5.10 未转换原包。`UNCOVERED`。
+
+### B-TPL-01 BTA6 三个已确认模板的占位符
+
+- PR [#207](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/207) 已合并。Issue [#199](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/199) 仍是 `OPEN`，不能把整张 Issue 写成已修复。
+- 现象：工资、当前职业和 HUD 日期在作者的 `t()` 替换 `{0}` 之后，对不上只登记了带花括号的字符串。
+- 根因：显示时的成品字符串和登记时的模板不是同一串。
+- 修复：只复用 `job.salary`、`job.current`、`hud.day` 这三个已核实节点。输出时把对应语言值里的 `{0}` 规范成 `%1$s`。职业参数只有字典属性和键归属都能确认时才带嵌套翻译键。出租车职业允许由较晚的 `role.taxi_driver` 复用 `job.taxi` 先取得的键。
+- 已修复范围：薪资数字、原包五种职业、原有时钟行格式下的这三个模板。
+- 仍开放：声望、拆钞、每日奖励 `streak`、护送动作栏、上岗和受雇提示、Wanted、市民对话、鸣笛。这些留在 [#199](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/199)。
+- 回归：PR 报告公开套件 391 通过、0 失败、19 项跳过，Mandatory 6/6、Compatibility 6/6、Exploratory 3/3。`REPORTED`。
+- 样本：同上，`5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1`。PR 报告中文回填后工资、当前职业和日期命中原键。
+- 未覆盖：Minecraft 实机。独立版 2.5.10 原包。已经生成、没有这些模板登记的旧脚本。`UNCOVERED`。
+
+### B-HUD-01 BTA6 HUD 主标题被收成一行
+
+- PR [#209](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/209)，Issue [#208](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/208) 已关闭。
+- 现象：五行 HUD 主标题在运行时变成两行，换行被换成空格。
+- 根因：`panelText()` 先拼出多行，`renderPanel()` 再交给 `setTitle()`。通用 `lookup()` 会把多行恢复成连续文字。
+- 修复：只识别 `scripts/bta/hud.js` 里 `renderPanel()` 把 `panelText(p)` 或 `PANEL` 传给 `p.onScreenDisplay.setTitle()` 的主标题。带 `§r§r§r` 的多行标题按行映射并保留换行。小地图副标题、显示选项和普通说明折行沿用原代码。
+- 范围：这条 HUD 主标题。PR 报告默认 HUD 从 2 行回到 5 行，含债务时为 6 行。
+- 回归：PR 报告公开套件 392 通过、0 失败。`REPORTED`。
+- 样本：同上，`5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1`。
+- 未覆盖：Minecraft 实机上的五行、债务第六行和小地图开关。`UNCOVERED`。
+
+### B-FORM-01 士兵表单代理把 RawMessage 展平成裸键
+
+- PR [#210](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/210)，Issue [#202](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/202) 已关闭。
+- 现象：士兵菜单标题变成 `script.warfare.str_37` 这类裸键，正文和 Close 仍是作者原文。
+- 根因：LFMC 先生成 RawMessage，作者的 `R()` 只认识 STR/EXT，再把 translate 展平。正文和 Close 又在外层映射之后被代理求值成普通字符串。
+- 修复：保留作者的 `R()` 和代理分发。只为已核实的士兵 ActionForm 传入结构化解析。用作者原文绑定已有键。没有适用译文时回退作者选定语言。五个参数模板在输出时把旧 `%N` 规范成 `%N$s`，回填认识两种写法。普通表单、聊天和 HUD 钩子不在这次范围。
+- 范围：已核实的士兵 ActionForm。
+- 回归：PR 报告公开套件 393 通过、0 失败，Mandatory 6/6、Compatibility 6/6、Exploratory 3/3，独立 acceptance 18/18。`REPORTED`。
+- 样本：同上，`5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1`。PR 写明 BTA6 原包使用 Script API 2.6.0，游戏语言属性从 2.8.0 起才可用。
+- 未覆盖：Minecraft 实机，以及 2.6.0 客户端在没有输出 locale 时的原生语言包回退。`UNCOVERED`。
+
+### B-SHOP-01 商店购买按钮把商品名和价格拼成一整串
+
+- PR [#221](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/221)，Issue [#200](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/200) 已关闭。合并提交就是当前基线 `4c920506d96a514b7f6b8393bc29e1195b9a69ca`。
+- 现象：`openShop()` 先把商品名和动态价格拼成整枚按钮，对不上历史语言键里的独立商品名。
+- 根因：显示字符串比已登记的商品名多了价格和分隔符。
+- 修复：只在购买按钮的两个 icon 分支，把名称作为 RawMessage 的独立翻译节点，价格和分隔符留在纯文本节点。按商品 ID 和作者实际返回的原文选择名称节点。`.lfmc_shop_name` 是从既有键派生的显示值。未登记的自定义物品可使用已确认的资源包键，原版物品使用游戏原生键。跨商品同文和未知商品保留作者输出。
+- 范围：这两个购买按钮分支。不改商品 ID、定价、颜色、图标、选择索引和购买参数。
+- 回归：PR 报告公开套件 394 通过、0 失败、19 项私人存档跳过，Mandatory 6/6、Compatibility 6/6、Exploratory 3/3，acceptance 18/18。这是该 PR 的报告，不是这次归档重跑的结果。`REPORTED`。
+- 样本：PR #221 单独记录三份摘要，不能并进上面的 `5c95a9d1`。原包 `355c13aa0129371b0eca3498ce2bcb4a548e3db5f459d828058841727536527f`。更正双语样本 `79ff4bcf420591a181702dec6f45f61199791d42f36876b62e1c733a0c695520`。仅中文样本 `00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de`。这三份没有出现在这次核对的知识库文件树里，字节数未登记。
+- 未覆盖：Minecraft 实机渲染和交易。2.7.0 以外的版本。英西中以外的客户端语言。已经转换、仍使用旧购买按钮的世界按原跳过规则处理。`UNCOVERED`。
+
+[开放问题](unresolved.md#2026-11-29-仍开放的问题) · [样本](samples.md#2026-11-29-样本身份) · [回归](../regression/history-to-tests.md#2026-11-29-增量归档)

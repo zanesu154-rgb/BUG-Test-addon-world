@@ -2,7 +2,7 @@
 
 这里只写对照 `tianji-turn-addon` 源码或测试后仍然看得到的行为。历史对话里的说法，没有在下面出现，就不是现行规则。
 
-当前正式产品基线为 `4d1acf048980f0c91c1547b2839f88ec91b381bc`，公开测试为 **323 通过、0 失败、19 项私人存档跳过**。详见[当前正式产品基线](#2026-11-23-正式产品基线)。
+当前正式产品基线为 `4c920506d96a514b7f6b8393bc29e1195b9a69ca`。详见[2026-11-29 正式产品基线](#2026-11-29-正式产品基线)。上一档正式记录 `4d1acf048980f0c91c1547b2839f88ec91b381bc` 保留在下面，公开测试 **323 通过、0 失败、19 项私人存档跳过** 只属于那一档。
 
 ## 2026-11-22 历史快照
 
@@ -53,3 +53,40 @@
 | CV-3A-1 按词法作用域识别 `const` 文本表的动态索引和 `.split(";")[0]`，以独立 `split` 系列登记。保留技术用途、键引用和 UI 比较保护 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/script.js#L3505) · [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4d1acf048980f0c91c1547b2839f88ec91b381bc/src/pipeline.js#L554) |
 
 基线公开测试为 **323 通过、0 失败、19 项私人存档跳过**。三类验证的来源和覆盖范围见 [回归记录](../regression/history-to-tests.md#2026-11-23-cv-归档基线) 与 [CV 专项追踪](../bug-catalog/bug-index.md#五号化合物-cv-专项追踪)。
+
+
+## 2026-11-29 正式产品基线
+
+这次归档的正式基线为 [`4c920506d96a514b7f6b8393bc29e1195b9a69ca`](https://github.com/zanesu154-rgb/tianji-turn-addon/commit/4c920506d96a514b7f6b8393bc29e1195b9a69ca)。2026-11-29 核对时，它是产品仓库 `zanesu154-rgb/tianji-turn-addon` 的 `main`。上一档 `4d1acf048980f0c91c1547b2839f88ec91b381bc` 仍是它的祖先。固定行为对照基线是 [`8aa0324d63b4f747d08d00510a66d74deec51ed3`](https://github.com/zanesu154-rgb/tianji-turn-addon/commit/8aa0324d63b4f747d08d00510a66d74deec51ed3)，即 PR #185 的合并提交。各修复 PR 用它对照旧行为。知识库上一档文档基线是 PR #7 的 `e908bde`，其后 PR #8 合并提交是 `470e46b5da42de7fe47598737e1b42694f632f30`。这次归档之前，知识库 `main` 为 `23b3c51bd7ff97021a9566a48cba644c6ae7d21c`，中间只有样包上传，没有新的产品记录。
+
+这次没有重跑公开套件，也没有重跑真实样本转换。PR #221 报告的 **394 通过、0 失败、19 项私人存档跳过** 只记为该 PR 的报告，证据等级 `REPORTED`。#183 报告 338，#184 报告 394，#206 报告 399，前后口径不同。不能从这些数字推断测试被删除。各 PR 的 CI 这次没有重查，记 `UNCOVERED`。合并状态和提交 SHA 来自产品仓库，记 `CONFIRMED`。
+
+| PR | Issue | 主题 | 状态 | 最终 Head | Merge commit |
+| --- | --- | --- | --- | --- | --- |
+| [#183](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/183) | 无产品缺陷 | 15 项永久复审回归，只改测试 | 已合并 | `08574091e0b9d7f64f6c00e31a48abefc9316546` | `1d7fae5566474ad497b41f1313dea72356faddb9` |
+| [#184](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/184) | [#168](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/168) 已关闭 | ACHV 路由标记与可译正文分离 | 已合并 | `16ddba456706ea43662713799a190a6db920c40c` | `a90ea23afd7cb11a5b2f5268dda11a47908060c2` |
+| [#185](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/185) | 无产品缺陷 | 历史回归分级 | 已合并 | `5f6046c776d36332a65a8732c6718c0869927bc7` | `8aa0324d63b4f747d08d00510a66d74deec51ed3` |
+| [#186](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/186) | [#169](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/169) 已关闭 | 只读 Observable 的安全转换 | 已合并 | `f690a8f2e75a44a081a9b136b74d6e22569716df` | `eb94f85ec1fe2d9c66d2f6d543e290ddf5665f66` |
+| [#204](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/204) | [#188](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/188) 已关闭 | 条件表达式前缀不再截断出语法错误 | 已合并 | `ee90b47df586b5d5a2dae5cfbbdfaaeac2a39f5b` | `4c5710703376514570bcacf7ddb27fa77bbc0019` |
+| [#206](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/206) | [#196](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/196) 已关闭 | 真实玩家聊天和备用副标题 | 已合并 | `ccc2221313f4a0d0a875f8ac5f002c7a95b38d00` | `7700c047ddbdc048b4f894971f2355ce6cc463c5` |
+| [#207](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/207) | [#199](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/199) 仍开放 | 三个已确认模板的占位符 | 已合并，Issue 未关闭 | `8dfc2a6232ed6a10fecd613b0717ca419f4ebe85` | `c3bb7b05f0a8b525d4f0201170d4d93aa90844b3` |
+| [#209](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/209) | [#208](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/208) 已关闭 | HUD 主标题按行保留换行 | 已合并 | `9fccad457d62d7c8f81ec9c267ad085df20ed074` | `5ea0f8f9def95de8b595cc7779a8cb1e21d12849` |
+| [#210](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/210) | [#202](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/202) 已关闭 | 士兵表单保留 RawMessage | 已合并 | `1e3a58ebeccb4ec8231b68a11bdc190e076871b4` | `a33c17cb9f3301b9961b31a5dae1c40bf3bfa291` |
+| [#221](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/221) | [#200](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/200) 已关闭 | 商店名称按商品身份映射 | 已合并 | `c802e7384cb16fa59b1612909197478f8dc35864` | `4c920506d96a514b7f6b8393bc29e1195b9a69ca` |
+
+[#182](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/182) 已关闭且没有合并。ACHV 的合并修复是 #184。
+
+源码位置对照的是 `4c92050`，这次只读核对，没有改产品仓库。行为细节、样本回放和测试计数来自各 PR 正文，等级是 `REPORTED`。
+
+| 行为 | 在 `4c92050` 上看到的位置 |
+| --- | --- |
+| ACHV 标记留在译文外。只有资源包路由标记是 `ACHV`，且接收者能确认是原生 `ActionFormData` 时才拆 | [context.js `allocMarked`](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/context.js#L259) · [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/pipeline.js#L258) · [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L3125) |
+| 历史回归分 Mandatory、Compatibility、Exploratory。三类都执行，只有 Mandatory 失败决定强制退出 | PR #185。数量是 6、6、3。这次没有改这组数量 |
+| 已确认只读、并且流入标题、标签、按钮或页眉的 Observable 才改成 `ObservableUIRawMessage` | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L4423) |
+| 拼接前缀保留完整表达式节点，不用会丢掉外层括号的源码切片 | [script.js `flattenConcat`](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L169) |
+| 工资、当前职业、HUD 日期三个模板 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L1051) |
+| HUD `renderPanel` 主标题按行保留换行 | [script.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L1077) |
+| 士兵菜单代理保留 RawMessage | [script.js `openSoldierMenu`](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/script.js#L1111) |
+| 商店购买名使用 `.lfmc_shop_name`，价格和分隔符不并进商品名 | [pipeline.js](https://github.com/zanesu154-rgb/tianji-turn-addon/blob/4c920506d96a514b7f6b8393bc29e1195b9a69ca/src/pipeline.js#L966) |
+
+单条现象、剩余开放范围和样本哈希见 [增量缺陷](../bug-catalog/bug-index.md#2026-11-29-已合并修复) 与 [回归记录](../regression/history-to-tests.md#2026-11-29-增量归档)。

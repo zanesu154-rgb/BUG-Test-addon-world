@@ -65,3 +65,11 @@ Mainhand、Offhand、Head、Chest、Legs、Feet 的证据等级见 B-FP-07，这
 - `suffix` 和 `split` 为新分配使用独立键系列。可复用的已有键继续沿用。五号化合物的同模式 v102 对照中，旧键、原文及译文没有检测到修改、删除或重新分配。证据见 [回归记录](../regression/history-to-tests.md#2026-11-23-cv-归档基线)。
 - `ctx.uiCompared` 的流水线补查限定为延后的 `.split` 键。延后追加的 `reg()` 只补运行时映射，该追加过程不填 `localeBakeOf` 或 `bakeOf` 的烘焙表。
 - [CV-3B](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/166) 的 `one()` 在冒号拆分 `lv` 之前查 `cf.get(sf)`。没有整句命中的动态标签仍回退。其他先于这两步的阶段保留原顺序，因此完整原包回放中的 Shrink recovery 仍可能用已有标签和单位键完整翻译。
+
+
+## 2026-11-29 只读 Observable 与 RawMessage
+
+- 只读字符串登记没有改成改写原文字面量。B-FP-07 仍是保护性记录。
+- PR #186 只把已确认流入标题、标签、按钮或页眉的只读 Observable 改成 `ObservableUIRawMessage`。比较值、可写输入和无法确认的接收者保持原类型。这不是把所有 Observable 都换成 UI 类型。见 B-ORE-01。
+- PR #210 让已核实的士兵 ActionForm 继续携带 RawMessage。作者的 `R()` 仍在。没有适用译文时回退作者语言，不拿源语言译文覆盖作者选定语言。见 B-FORM-01。
+- PR #209 不把 HUD 主标题的换行收成连续文字。普通说明的折行还原仍走原路径。见 B-HUD-01。

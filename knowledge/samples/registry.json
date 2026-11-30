@@ -101,6 +101,74 @@
           "skipped_private_world": 19
         }
       }
+    },
+    {
+      "id": "jujutsu-kaisen",
+      "name": "咒术回战",
+      "filename": "[原版]咒术回战.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/咒术回战/[原版]咒术回战.mcaddon",
+      "size": 17299789,
+      "sha256": "474f39ee85bdf71a50858d9a1e8c67c192bfeb2e44780ac7a2721213b0efda9e",
+      "version": "1.0.0",
+      "version_source": "2026-11-29 从该文件读取 jujutsu.B/manifest.json 与 jujutsu.R/manifest.json，header.version 均为 [1, 0, 0]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "哈希与 PR #184 记录的咒术回战原包一致。PR 中的旧译文是模拟的。"
+      },
+      "verification": {
+        "baseline": "4c920506d96a514b7f6b8393bc29e1195b9a69ca",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "prs": {
+          "184": {
+            "state": "merged",
+            "merge_commit": "a90ea23afd7cb11a5b2f5268dda11a47908060c2",
+            "subject": "ACHV 路由标记与可译正文分离"
+          }
+        },
+        "pack_unchanged": true,
+        "sha256_before": "474f39ee85bdf71a50858d9a1e8c67c192bfeb2e44780ac7a2721213b0efda9e",
+        "sha256_after": "474f39ee85bdf71a50858d9a1e8c67c192bfeb2e44780ac7a2721213b0efda9e",
+        "runner": "这次归档只重新计算文件哈希并读取 manifest。没有重跑转换。",
+        "checks": {
+          "sha256": {"status": "PASS", "detail": "仓库文件与 PR #184 公布的摘要一致"},
+          "conversion": {"status": "UNCOVERED", "detail": "PR #184 报告的语言和脚本差异这次没有重跑，记为 REPORTED"},
+          "minecraft-in-game": {"status": "UNCOVERED"}
+        }
+      }
+    },
+    {
+      "id": "bta6-world-2.7.0",
+      "name": "BLOCK THEFT AUTO 世界文件",
+      "filename": "WORLD_BTA6.mcworld",
+      "path": "BUG-Test-addon-world/WORLD/BTA6/WORLD_BTA6.mcworld",
+      "size": 20948176,
+      "sha256": "5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1",
+      "version": "2.7.0",
+      "version_source": "2026-11-29 从该 mcworld 读取 behavior_packs/B/manifest.json 与 resource_packs/R/manifest.json，header.version 均为 [2, 7, 0]。哈希对象是整个世界文件，不是另拆的 BP/RP 压缩包。",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "PR #188、#196、#199、#208、#202 公布的摘要与该世界文件一致。PR #221 的三份摘要是别的文件，不写在这里。"
+      },
+      "verification": {
+        "baseline": "4c920506d96a514b7f6b8393bc29e1195b9a69ca",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "prs": {
+          "204": {"state": "merged", "merge_commit": "4c5710703376514570bcacf7ddb27fa77bbc0019", "subject": "条件表达式前缀语法"},
+          "206": {"state": "merged", "merge_commit": "7700c047ddbdc048b4f894971f2355ce6cc463c5", "subject": "真实玩家聊天和备用副标题"},
+          "207": {"state": "merged", "merge_commit": "c3bb7b05f0a8b525d4f0201170d4d93aa90844b3", "subject": "三个已确认模板。Issue #199 仍开放"},
+          "209": {"state": "merged", "merge_commit": "5ea0f8f9def95de8b595cc7779a8cb1e21d12849", "subject": "HUD 主标题换行"},
+          "210": {"state": "merged", "merge_commit": "a33c17cb9f3301b9961b31a5dae1c40bf3bfa291", "subject": "士兵表单 RawMessage"}
+        },
+        "sha256_before": "5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1",
+        "sha256_after": "5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1",
+        "runner": "这次归档只重新计算世界文件哈希并读取 manifest。没有重跑转换。",
+        "checks": {
+          "sha256": {"status": "PASS", "detail": "仓库世界文件与上述 PR 公布的摘要一致"},
+          "conversion": {"status": "UNCOVERED", "detail": "各 PR 的 Node 回放这次没有重跑"},
+          "bta6-2.5.10-unconverted": {"status": "UNCOVERED"},
+          "minecraft-in-game": {"status": "UNCOVERED"}
+        }
+      }
     }
   ]
 }

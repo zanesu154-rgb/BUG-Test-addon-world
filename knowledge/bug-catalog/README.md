@@ -37,6 +37,15 @@ python3 knowledge/history/lookup.py --archive "The History(Important)/12_天际�
 
 `confirmed_by_user` 和 `confirmed_in_current_source` 不再使用。前者分不清现象、样包和修复；后者把源码和测试算成一件事。
 
+2026-11-29 的新增记录另外使用四个等级，不替换上表，也不把旧标记改名：
+
+| 标记 | 含义 |
+| --- | --- |
+| `CONFIRMED` | 这次归档核对过仓库提交、源码位置，或重新计算过样本身份 |
+| `REPORTED` | 来自对应 PR 的报告。这次归档没有独立重跑 |
+| `UNCOVERED` | 尚未验证 |
+| `OPEN` | 问题仍未解决，不能写入已修复档案 |
+
 `BUG-Test-addon-world/ADD-ON/` 和 `WORLD/` 里的 `notes.md` 是后来整理的 PR 列表，不是这份 Claude 档案。目录名和档案对得上时会写明；只在 notes 里出现、档案没写的对应，标 `unresolved`。
 
 ## 文件

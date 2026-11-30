@@ -51,3 +51,71 @@
 ## 图片
 
 档案里的 image 块没有像素。用户说「截图里仍是英文」时，能引用的只有旁边的文字。看不到图就不能补具体哪一行 UI。
+
+
+## 2026-11-29 仍开放的问题
+
+这些 Issue 在 2026-11-29 核对时是开放的。状态记 `OPEN`。不能写入上面的已修复编号。没有在这里重跑复现，现象来自 Issue 标题，等级是 `REPORTED`。
+
+### BTA6
+
+| Issue | 状态 | 还没有修复的范围 |
+| --- | --- | --- |
+| [#199](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/199) | OPEN | PR #207 只处理了工资、当前职业和 HUD 日期。仍开放：声望、拆钞、每日奖励、护送动作栏、上岗提示、Wanted、市民对话、鸣笛 |
+| [#201](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/201) | OPEN | GPS、手机地图和护送目标的动态地点名保留原文 |
+
+### 载具工坊
+
+| Issue | 状态 | 还没有修复的范围 |
+| --- | --- | --- |
+| [#197](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/197) | OPEN | 灯光预设和车轮的 CustomForm 纯字符串入口漏译。#169 只覆盖已确认的只读 Observable |
+| [#170](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/170) | OPEN | 材料和朝向等动态显示标签漏译。同一张 Issue 还点到轻松建造的楼板模式 |
+| [#171](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/171) | OPEN | 教程资源和提示文本。仍是调查 |
+
+### 咒术回战
+
+| Issue | 状态 | 还没有修复的范围 |
+| --- | --- | --- |
+| [#174](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/174) | OPEN | 成就弹窗 Progress Complete 未提取。不是 #168 的 ACHV 表单路由标记 |
+| [#172](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/172) | OPEN | 自定义表单 `G:`、`C:`、`A:`、`L:` 可见载荷漏译 |
+| [#173](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/173) | OPEN | 技能 HUD 与轮盘名称漏译 |
+
+### 五号化合物
+
+CV 专项表里的待处理项仍然有效。2026-11-29 这些 Issue 仍开放：
+
+| Issue | 状态 | 对应的未完成项 |
+| --- | --- | --- |
+| [#175](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/175) | OPEN | CV-1 补充：Directions 展示标签 |
+| [#176](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/176) | OPEN | CV-2 补充：Laser Eyes 动态主题 |
+| [#177](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/177) | OPEN | CV-5：分页折行后的最大能力提示 |
+| [#178](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/178) | OPEN | CV-4：学习监控与 Torch 多行，待复现 |
+| [#179](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/179) | OPEN | CV-6：多行奖励前缀与参数，待复现 |
+
+### 空岛生存、脑腐劫案、星际穿越
+
+这些是新开的调查或缺陷。知识库里对应文件有的只有占位字节，不能当成已验证样本。
+
+| Issue | 状态 | 标题里的问题 |
+| --- | --- | --- |
+| [#218](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/218) | OPEN | 空岛生存任务与成就表单的协议前缀和可译载荷相混 |
+| [#219](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/219) | OPEN | 空岛生存 JSON UI 动态 HUD 及指南片段未提取 |
+| [#220](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/220) | OPEN | 空岛生存首次进服提示曾显示裸翻译键 |
+| [#214](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/214) | OPEN | 脑腐劫案收藏详情的表单正文转换后生成非法 JS |
+| [#215](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/215) | OPEN | 脑腐劫案 BP 目标语言只写入包名及简介 |
+| [#216](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/216) | OPEN | 脑腐劫案纯颜色前缀被拆成四个翻译参数 |
+| [#217](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/217) | OPEN | 脑腐劫案 ActionBar 拼接后丢失锁定状态译文 |
+| [#211](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/211) | OPEN | 星际穿越语言子包没有生成目标语言文件 |
+| [#212](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/212) | OPEN | 星际穿越的三个语言名称共用一个翻译键 |
+| [#213](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/213) | OPEN | 星际穿越动态警告及追踪器表单有原文漏译 |
+
+### 跨样本
+
+| Issue | 状态 | 标题里的问题 |
+| --- | --- | --- |
+| [#205](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/205) | OPEN | 历史语言文件回填未沿用已有译文，部分显示回退原文 |
+| [#203](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/203) | OPEN | 动态 nameTag 显示文案未进入人工翻译清单 |
+| [#193](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/193) | OPEN | manifest 已引用语言键时，目标语言包名与简介未补全 |
+| [#195](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/195) | OPEN | 数组格式的新版 Script API 版本绕过 Lore 转换 |
+
+以上 Issue 的游戏内复现这次都没有做，实机为 `UNCOVERED`。

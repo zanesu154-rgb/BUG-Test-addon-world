@@ -53,3 +53,8 @@ python3 knowledge/history/lookup.py --archive "The History(Important)/12_天际�
 | 跟进稿把所有同名 `runCommand` 调用都当成命令 | 本地聊天函数被误排除。跟进提交限于成员调用的首参，并把流水线 UI 补查限定到 `.split` 系列 |
 
 前两种候选写法属研发稿，后两种的复现和修正见 [PR #167](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/167)。
+
+
+## 2026-11-29 没有合并的 ACHV 草稿
+
+PR [#182](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/182) 已关闭且没有合并。合并进主线的是 PR #184。#184 自己的前两轮也没有保留：整段文字若还被消息或其他拼接使用，不能拆成另一把键；可见正文若和普通标题同文，不能拿走普通标题的旧键。这些反例留在 PR #184 的审查记录里，正式行为见 B-ACHV-01。

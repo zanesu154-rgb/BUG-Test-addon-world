@@ -80,3 +80,28 @@
 | PR #221 仅中文样本 | `00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de` | 文件不在本次树中 |
 
 空岛生存的仓库文件这次只有 2 字节，不能当作样本。星际穿越和脑腐劫案的仓库文件哈希分别是 `796e8a1f963b1d914296e5a2cab1d9b14f011b33d21466e872db97234c20cee2` 与 `a0a470b7ff0e26bc2a85434a9075fcd8cf68ea9db56fc76b39f5af61a4265b82`。它们没有对应的已合并修复，不写入正式回归登记。
+
+
+## 2026-12-21 样本身份
+
+这次重新计算了仓库里的样本文件。下面只登记哈希能对上的文件。PR 正文里出现、但仓库没有对应文件的摘要，不写入 `registry.json`。
+
+| 文件 | 大小 | SHA-256 | 这次核对 |
+| --- | --- | --- | --- |
+| 冒险工艺 `ADDON_冒险工艺.mcaddon` | 22,182,084 | `6795f8f032bc98f075d11e641ed3f67232af8a5b1fdd22494cfb61ba45827b42` | 与 PR #304、#360 正文中的摘要一致。manifest 1.0.6。`CONFIRMED` |
+| 灵魂工艺 `ADDON_灵魂工艺.mcaddon` | 11,362,487 | `0f853ec8c55f4128e3c2da5283a50d1b4bc6a267cd337a40f36aff90bad4cb75` | 与后续灵魂工艺 PR 正文中的摘要一致。manifest 1.0.9。`CONFIRMED` |
+| 五号化合物带译文包 | 8,132,666 | `68fb73d733d0d52d3017c019b55780a5ff570061b196c58b07c9cf6d0b45b4f4` | 与原包 `202f534c…` 不是同一个文件。manifest 仍为 19.1.819。`CONFIRMED` |
+| 星际穿越 `ADDON_Galactic_Horizons.mcaddon` | 592,979 | `796e8a1f963b1d914296e5a2cab1d9b14f011b33d21466e872db97234c20cee2` | PR #291 正文引用。manifest 1.2.0。`CONFIRMED` |
+| 脑腐劫案 `ADDON_Brainrot_Heist.mcaddon` | 1,289,359 | `a0a470b7ff0e26bc2a85434a9075fcd8cf68ea9db56fc76b39f5af61a4265b82` | 后续脑腐劫案 PR 正文引用。manifest 1.0.0。`CONFIRMED` |
+| 轻松建造 `ADDON_Effortless.Building.mcaddon` | 4,702,536 | `2ca7dec20afe663b1b3e858711a99ddbbe849e582c93cc46982eb41bdffc5020` | PR #361 正文引用。manifest 5.0.0。`CONFIRMED` |
+
+下面这些摘要出现在 PR 或 Issue 里，这次没有在知识库文件树中找到对应文件，因此不登记字节数：
+
+- BTA6 测试原包 `355c13aa0129371b0eca3498ce2bcb4a548e3db5f459d828058841727536527f`。它和仓库里的 `WORLD_BTA6.mcworld`（`5c95a9d1…`）不是同一个摘要。
+- PR #221 的双语包 `79ff4bcf…` 和仅中文包 `00388f73…`。
+- Issue #205 的 FULL `9e9f09b1…`，以及仍未找回的早期整包 `3bc3cb5f…`、`14e73bc5…`。
+- 载具工坊 `4c2e480a…`。
+- 空岛生存 Issue 所列 `94af6703…`。仓库里的 `WORLD_空岛生存.mcworld` 只有 2 字节，不能当成这份原包。
+- 音乐播放器 `3aede969…`。
+
+转换结果仍是各 PR 的 `REPORTED`。这次没有重跑转换。

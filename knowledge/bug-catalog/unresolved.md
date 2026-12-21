@@ -119,3 +119,17 @@ CV 专项表里的待处理项仍然有效。2026-11-29 这些 Issue 仍开放�
 | [#195](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/195) | OPEN | 数组格式的新版 Script API 版本绕过 Lore 转换 |
 
 以上 Issue 的游戏内复现这次都没有做，实机为 `UNCOVERED`。
+
+
+## 2026-12-21 仍开放的问题
+
+2026-12-21 核对产品仓库时，开放 Issue 只有下面四张。上一节记录的是 2026-11-29 当时仍开放的清单，不改写。其后关闭的 Issue 不在这里重复写成 OPEN。关闭只说明跟踪单已关，不表示 Minecraft 实机已经通过。
+
+| Issue | 状态 | 已合并的相关 PR | 仍未关闭的范围 |
+| --- | --- | --- | --- |
+| [#205](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/205) | OPEN | #368、#375、#377、#379、#385、#427 等，正文或评论点名了这张集中追踪单 | 评论写明该单保留。早期整包 `3bc3cb5f…`、`14e73bc5…` 仍未取得。购房确认未找到实际弹窗路径。客户端呈现 UNCOVERED。不能把全部诊断候选计作丢失译文 |
+| [#171](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/171) | OPEN | [#369](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/369) 处理了配对教程文字 | 评论写明车轮、车灯选择页和操作提示仍是图内文字。本地覆盖包未上传。资源优先级、输入方式和切换语言后的显示没有实机结果 |
+| [#220](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/220) | OPEN | 没有以这张 Issue 为标题的已合并修复 | 评论要求客户端复现首次进服是否显示裸键。Node 回放不能确认首帧资源加载。原包 `structure_spawns.js` 的语法问题单独存在 |
+| [#223](https://github.com/zanesu154-rgb/tianji-turn-addon/issues/223) | OPEN | #336、#341 等已合并 | 评论写明开发、脚本回放和只读复核已完成，但按该 Issue 的验收条件保留开放，因为当时环境没有 Minecraft 客户端 |
+
+#199 于 2026-12-18 关闭，#201 于 2026-12-18 关闭。关闭前的剩余项分别由后续 PR 处理，记录在 B-M-232 起的条目里。实机仍是 UNCOVERED。

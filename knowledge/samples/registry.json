@@ -20,9 +20,21 @@
         "baseline": "a60e93369e43631f47e32b0aed450134a1e9eee6",
         "product_repo": "zanesu154-rgb/tianji-turn-addon",
         "prs": {
-          "151": {"state": "merged", "merge_commit": "e59fd1e49add3ee3a5f6aacf9858e717a9fc7d63", "subject": "多语言字典按文件和属性路径分配键"},
-          "152": {"state": "merged", "merge_commit": "a60e93369e43631f47e32b0aed450134a1e9eee6", "subject": "只回填译文时认回不超过 4 个字符且不含英文字母或数字的短记号"},
-          "150": {"state": "closed", "merged": false, "reason": "superseded。test/run-real-samples.js 随 #152 进入 main，与 #150 头部逐字节相同"}
+          "151": {
+            "state": "merged",
+            "merge_commit": "e59fd1e49add3ee3a5f6aacf9858e717a9fc7d63",
+            "subject": "多语言字典按文件和属性路径分配键"
+          },
+          "152": {
+            "state": "merged",
+            "merge_commit": "a60e93369e43631f47e32b0aed450134a1e9eee6",
+            "subject": "只回填译文时认回不超过 4 个字符且不含英文字母或数字的短记号"
+          },
+          "150": {
+            "state": "closed",
+            "merged": false,
+            "reason": "superseded。test/run-real-samples.js 随 #152 进入 main，与 #150 头部逐字节相同"
+          }
         },
         "pack_unchanged": true,
         "sha256_before": "1dd39f1424881a94348805984818f5073acd23f45bdb83ec418bb29fdbfa4be9",
@@ -31,13 +43,33 @@
         "exit_code": 2,
         "exit_meaning": "没有 FAIL。退出码 2 只表示存在 UNCOVERED。UNCOVERED 不是 PASS，也不是 FAIL。",
         "checks": {
-          "dictionary": {"status": "PASS", "detail": "4744/4744"},
-          "event-entity": {"status": "PASS"},
-          "short-variable": {"status": "PASS"},
-          "put-back-lang": {"status": "PASS", "preserved": 417010, "lost": 0, "changed": 0, "reassigned": 0},
-          "ascii-hud": {"status": "UNCOVERED"}
+          "dictionary": {
+            "status": "PASS",
+            "detail": "4744/4744"
+          },
+          "event-entity": {
+            "status": "PASS"
+          },
+          "short-variable": {
+            "status": "PASS"
+          },
+          "put-back-lang": {
+            "status": "PASS",
+            "preserved": 417010,
+            "lost": 0,
+            "changed": 0,
+            "reassigned": 0
+          },
+          "ascii-hud": {
+            "status": "UNCOVERED"
+          }
         },
-        "public_synthetic_tests": {"command": "node test/run-tests.js", "pass": 287, "fail": 0, "skipped_private_world": 19}
+        "public_synthetic_tests": {
+          "command": "node test/run-tests.js",
+          "pass": 287,
+          "fail": 0,
+          "skipped_private_world": 19
+        }
       }
     },
     {
@@ -130,9 +162,17 @@
         "sha256_after": "474f39ee85bdf71a50858d9a1e8c67c192bfeb2e44780ac7a2721213b0efda9e",
         "runner": "这次归档只重新计算文件哈希并读取 manifest。没有重跑转换。",
         "checks": {
-          "sha256": {"status": "PASS", "detail": "仓库文件与 PR #184 公布的摘要一致"},
-          "conversion": {"status": "UNCOVERED", "detail": "PR #184 报告的语言和脚本差异这次没有重跑，记为 REPORTED"},
-          "minecraft-in-game": {"status": "UNCOVERED"}
+          "sha256": {
+            "status": "PASS",
+            "detail": "仓库文件与 PR #184 公布的摘要一致"
+          },
+          "conversion": {
+            "status": "UNCOVERED",
+            "detail": "PR #184 报告的语言和脚本差异这次没有重跑，记为 REPORTED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
         }
       }
     },
@@ -153,21 +193,366 @@
         "baseline": "4c920506d96a514b7f6b8393bc29e1195b9a69ca",
         "product_repo": "zanesu154-rgb/tianji-turn-addon",
         "prs": {
-          "204": {"state": "merged", "merge_commit": "4c5710703376514570bcacf7ddb27fa77bbc0019", "subject": "条件表达式前缀语法"},
-          "206": {"state": "merged", "merge_commit": "7700c047ddbdc048b4f894971f2355ce6cc463c5", "subject": "真实玩家聊天和备用副标题"},
-          "207": {"state": "merged", "merge_commit": "c3bb7b05f0a8b525d4f0201170d4d93aa90844b3", "subject": "三个已确认模板。Issue #199 仍开放"},
-          "209": {"state": "merged", "merge_commit": "5ea0f8f9def95de8b595cc7779a8cb1e21d12849", "subject": "HUD 主标题换行"},
-          "210": {"state": "merged", "merge_commit": "a33c17cb9f3301b9961b31a5dae1c40bf3bfa291", "subject": "士兵表单 RawMessage"}
+          "204": {
+            "state": "merged",
+            "merge_commit": "4c5710703376514570bcacf7ddb27fa77bbc0019",
+            "subject": "条件表达式前缀语法"
+          },
+          "206": {
+            "state": "merged",
+            "merge_commit": "7700c047ddbdc048b4f894971f2355ce6cc463c5",
+            "subject": "真实玩家聊天和备用副标题"
+          },
+          "207": {
+            "state": "merged",
+            "merge_commit": "c3bb7b05f0a8b525d4f0201170d4d93aa90844b3",
+            "subject": "三个已确认模板。Issue #199 仍开放"
+          },
+          "209": {
+            "state": "merged",
+            "merge_commit": "5ea0f8f9def95de8b595cc7779a8cb1e21d12849",
+            "subject": "HUD 主标题换行"
+          },
+          "210": {
+            "state": "merged",
+            "merge_commit": "a33c17cb9f3301b9961b31a5dae1c40bf3bfa291",
+            "subject": "士兵表单 RawMessage"
+          }
         },
         "sha256_before": "5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1",
         "sha256_after": "5c95a9d1ee2b60c4539aa66032bdb8f62ed19359d3f8d0a20b6656063487a4f1",
         "runner": "这次归档只重新计算世界文件哈希并读取 manifest。没有重跑转换。",
         "checks": {
-          "sha256": {"status": "PASS", "detail": "仓库世界文件与上述 PR 公布的摘要一致"},
-          "conversion": {"status": "UNCOVERED", "detail": "各 PR 的 Node 回放这次没有重跑"},
-          "bta6-2.5.10-unconverted": {"status": "UNCOVERED"},
-          "minecraft-in-game": {"status": "UNCOVERED"}
+          "sha256": {
+            "status": "PASS",
+            "detail": "仓库世界文件与上述 PR 公布的摘要一致"
+          },
+          "conversion": {
+            "status": "UNCOVERED",
+            "detail": "各 PR 的 Node 回放这次没有重跑"
+          },
+          "bta6-2.5.10-unconverted": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
         }
+      }
+    },
+    {
+      "id": "adventurecraft",
+      "name": "冒险工艺 AdventureCraft",
+      "filename": "ADDON_冒险工艺.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/AdventureCraft/ADDON_冒险工艺.mcaddon",
+      "size": 22182084,
+      "sha256": "6795f8f032bc98f075d11e641ed3f67232af8a5b1fdd22494cfb61ba45827b42",
+      "version": "1.0.6",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [1, 0, 6]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "哈希与 PR #304、#360 正文中的摘要一致。这次没有重跑转换。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    },
+    {
+      "id": "soul-craft",
+      "name": "灵魂工艺 Soul Craft",
+      "filename": "ADDON_灵魂工艺.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/Soul Craft/ADDON_灵魂工艺.mcaddon",
+      "size": 11362487,
+      "sha256": "0f853ec8c55f4128e3c2da5283a50d1b4bc6a267cd337a40f36aff90bad4cb75",
+      "version": "1.0.9",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [1, 0, 9]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "哈希与后续灵魂工艺 PR 正文中的摘要一致。这次没有重跑转换。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    },
+    {
+      "id": "compound-v-translated",
+      "name": "五号化合物带译文包",
+      "filename": "[带译文]Compound-V-Standalone.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/五号化合物 Compound V/[带译文]Compound-V-Standalone.mcaddon",
+      "size": 8132666,
+      "sha256": "68fb73d733d0d52d3017c019b55780a5ff570061b196c58b07c9cf6d0b45b4f4",
+      "version": "19.1.819",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [19, 1, 819]。这不是原包 202f534c 那一份文件。",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "后续五号化合物 PR 正文同时引用原包和这份带译文包。两份哈希分开登记。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    },
+    {
+      "id": "galactic-horizons",
+      "name": "星际穿越 Galactic Horizons",
+      "filename": "ADDON_Galactic_Horizons.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/星际穿越/ADDON_Galactic_Horizons.mcaddon",
+      "size": 592979,
+      "sha256": "796e8a1f963b1d914296e5a2cab1d9b14f011b33d21466e872db97234c20cee2",
+      "version": "1.2.0",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [1, 2, 0]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "PR #291 正文引用该摘要。这次没有重跑转换。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    },
+    {
+      "id": "brainrot-heist",
+      "name": "脑腐劫案 Brainrot Heist",
+      "filename": "ADDON_Brainrot_Heist.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/脑腐劫案/ADDON_Brainrot_Heist.mcaddon",
+      "size": 1289359,
+      "sha256": "a0a470b7ff0e26bc2a85434a9075fcd8cf68ea9db56fc76b39f5af61a4265b82",
+      "version": "1.0.0",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [1, 0, 0]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "后续脑腐劫案 PR 正文引用该摘要。这次没有重跑转换。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    },
+    {
+      "id": "effortless-building",
+      "name": "轻松建造 Effortless Building",
+      "filename": "ADDON_Effortless.Building.mcaddon",
+      "path": "BUG-Test-addon-world/ADD-ON/轻松建造 Easy Build/ADDON_Effortless.Building.mcaddon",
+      "size": 4702536,
+      "sha256": "2ca7dec20afe663b1b3e858711a99ddbbe849e582c93cc46982eb41bdffc5020",
+      "version": "5.0.0",
+      "version_source": "2026-12-21 读取包内 BP/RP manifest，header.version 均为 [5, 0, 0]",
+      "source": {
+        "repo": "zanesu154-rgb/BUG-Test-addon-world",
+        "note": "PR #361 正文引用该摘要。这次没有重跑转换。"
+      },
+      "verification": {
+        "baseline": "0e814b779c8357622c6a36da37e68175ad4c37dd",
+        "product_repo": "zanesu154-rgb/tianji-turn-addon",
+        "runner": "只重新计算哈希并读取 manifest",
+        "checks": {
+          "sha256": {
+            "status": "PASS"
+          },
+          "conversion": {
+            "status": "UNCOVERED"
+          },
+          "minecraft-in-game": {
+            "status": "UNCOVERED"
+          }
+        }
+      }
+    }
+  ],
+  "release_assets": [
+    {
+      "id": "sample-bta-original",
+      "name": "BTA6 原始世界",
+      "filename": "Original.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804783872,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Original.BTA.mcworld",
+      "size": 42367735,
+      "sha256": "355c13aa0129371b0eca3498ce2bcb4a548e3db5f459d828058841727536527f",
+      "usage": "原脚本首次转换，与 Git 树中 5c95a9d1 开头的世界分开使用",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-bilingual",
+      "name": "BTA6 双语",
+      "filename": "ZH+EN.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804816724,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZH%2BEN.BTA.mcworld",
+      "size": 42493606,
+      "sha256": "79ff4bcf420591a181702dec6f45f61199791d42f36876b62e1c733a0c695520",
+      "usage": "原脚本配中英历史译文，供双语回填",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-zh",
+      "name": "BTA6 仅中文",
+      "filename": "ZHOnly.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804783844,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZHOnly.BTA.mcworld",
+      "size": 42435063,
+      "sha256": "00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de",
+      "usage": "原脚本配中文历史译文，供仅中文回填",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-full",
+      "name": "BTA6 FULL",
+      "filename": "FULL.BTA6.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 799831720,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/FULL.BTA6.mcworld",
+      "size": 43835205,
+      "sha256": "9e9f09b1edcd0d432db0428bed54c932d2fa09db28872b44960ddc7d5a96c62e",
+      "usage": "已转换产物，供 #205 对照，不能替代原包",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-vehicle",
+      "name": "载具工坊",
+      "filename": "ADDON_Build-Your-Vehicle.mcaddon",
+      "version": "1.0.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 786581661,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ADDON_Build-Your-Vehicle.mcaddon",
+      "size": 5789864,
+      "sha256": "4c2e480aa8ed5d7e47a8c84ed65ad7024925dceeae81c21328dc455a6fc981ad",
+      "usage": "#171 教程面板及输入设备切换",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-skyblock",
+      "name": "空岛生存",
+      "filename": "WORLD_.mcworld",
+      "version": "1.21.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804647788,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/WORLD_.mcworld",
+      "size": 2400807,
+      "sha256": "94af670300e2b0cb645c4a4d332940eda14209a223d76d46be1a080e262e92d5",
+      "usage": "#220 首次进服提示，按哈希识别原世界，勿使用树内两字节占位文件",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-music",
+      "name": "音乐播放器",
+      "filename": "Music-Player-v0.61.mcaddon",
+      "version": "1.0.61",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 813146961,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Music-Player-v0.61.mcaddon",
+      "size": 164375,
+      "sha256": "3aede969444239845c75b18559f678fe35c1d7c8d1ae9e5ca026430655394022",
+      "usage": "#223 DDUI 动态提示及下拉选项",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
       }
     }
   ]

@@ -167,3 +167,26 @@ PR [#183](https://github.com/zanesu154-rgb/tianji-turn-addon/pull/183) 只改测
 ### 真实样本与实机
 
 样本哈希和有没有重跑，见 [样本身份](../bug-catalog/samples.md#2026-11-29-样本身份)。Minecraft 实机、独立版 BTA6 2.5.10 未转换原件，以及 #221 三份商店包的仓库文件，都是 `UNCOVERED`。
+
+
+## 2026-12-21 增量归档
+
+产品基线 `0e814b779c8357622c6a36da37e68175ad4c37dd`。这次没有执行 `node test/run-tests.js`。
+
+### 测试治理
+
+`test/review-regression-tiers.json` 和 `test/review-tier-check.js` 在当前 `main` 上仍登记 Mandatory 6、Compatibility 6、Exploratory 3。`CONFIRMED`。三类都执行。只有 Mandatory 失败决定历史回归套件强制退出。Compatibility 和 Exploratory 失败仍报告。这个数量没有改。
+
+后来的 PR 报告里出现「分级自检 15/15」和「验收 9+6+3」。15 与 6+6+3 的项数相同，但「验收 9+6+3」这串字没有出现在当前 `test/review-regressions.md` 里。它只作为 PR 报告保留，`REPORTED`。不把它改写成新的分级数量。
+
+### CI 执行证据
+
+[逐项运行记录](../current-spec/README.md#2026-12-21-正式产品基线)覆盖 146 个合并 PR。以每个 PR 最终 Head 筛选产品库 Tests 工作流的 pull_request 运行，逐项确认 head_sha 和成功状态。CI 状态为 `CONFIRMED`。未逐条重算日志里的用例数，正文中的计数仍为 `REPORTED`。
+
+### 公开套件计数
+
+PR #427 报告 **1,433 通过、0 失败、19 项私人存档跳过**。`REPORTED`。这不是这次归档重跑的结果。各 PR 自己报告的计数写在对应的 B-M 条目里。不同 PR 的计数口径不同，不能相减，也不能推断测试被删除。
+
+### 真实样本与实机
+
+样本哈希见 [2026-12-21 样本身份](../bug-catalog/samples.md#2026-12-21-样本身份)。七份 [Sample 附件](../bug-catalog/samples.md#sample-release-附件) 已下载并校验。早期缺失整包、此次未执行的转换、实机显示与实际交易仍为 `UNCOVERED`。

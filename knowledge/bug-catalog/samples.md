@@ -80,3 +80,33 @@
 | PR #221 仅中文样本 | `00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de` | 文件不在本次树中 |
 
 空岛生存的仓库文件这次只有 2 字节，不能当作样本。星际穿越和脑腐劫案的仓库文件哈希分别是 `796e8a1f963b1d914296e5a2cab1d9b14f011b33d21466e872db97234c20cee2` 与 `a0a470b7ff0e26bc2a85434a9075fcd8cf68ea9db56fc76b39f5af61a4265b82`。它们没有对应的已合并修复，不写入正式回归登记。
+
+
+## 2026-12-21 样本身份
+
+这次重新计算了仓库里的样本文件。下面只登记哈希能对上的文件。Release 附件另列在下节。
+
+| 文件 | 大小 | SHA-256 | 这次核对 |
+| --- | --- | --- | --- |
+| 冒险工艺 `ADDON_冒险工艺.mcaddon` | 22,182,084 | `6795f8f032bc98f075d11e641ed3f67232af8a5b1fdd22494cfb61ba45827b42` | 与 PR #304、#360 正文中的摘要一致。manifest 1.0.6。`CONFIRMED` |
+| 灵魂工艺 `ADDON_灵魂工艺.mcaddon` | 11,362,487 | `0f853ec8c55f4128e3c2da5283a50d1b4bc6a267cd337a40f36aff90bad4cb75` | 与后续灵魂工艺 PR 正文中的摘要一致。manifest 1.0.9。`CONFIRMED` |
+| 五号化合物带译文包 | 8,132,666 | `68fb73d733d0d52d3017c019b55780a5ff570061b196c58b07c9cf6d0b45b4f4` | 与原包 `202f534c…` 不是同一个文件。manifest 仍为 19.1.819。`CONFIRMED` |
+| 星际穿越 `ADDON_Galactic_Horizons.mcaddon` | 592,979 | `796e8a1f963b1d914296e5a2cab1d9b14f011b33d21466e872db97234c20cee2` | PR #291 正文引用。manifest 1.2.0。`CONFIRMED` |
+| 脑腐劫案 `ADDON_Brainrot_Heist.mcaddon` | 1,289,359 | `a0a470b7ff0e26bc2a85434a9075fcd8cf68ea9db56fc76b39f5af61a4265b82` | 后续脑腐劫案 PR 正文引用。manifest 1.0.0。`CONFIRMED` |
+| 轻松建造 `ADDON_Effortless.Building.mcaddon` | 4,702,536 | `2ca7dec20afe663b1b3e858711a99ddbbe849e582c93cc46982eb41bdffc5020` | PR #361 正文引用。manifest 5.0.0。`CONFIRMED` |
+
+### Sample Release 附件
+
+以下文件从 [Sample Release](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/tag/Sample) 下载，逐个复算 SHA-256、核对字节数并读取包内 manifest。登记表中的 `release_assets` 单列远端附件，使用 `download_url` 下载，不拼接仓库路径。版本按包内声明记录，FULL 采用 BTA6 包版本。文件身份为 `CONFIRMED`，本次未重跑转换或实机测试。
+
+| 样本 | 附件 | 字节数 | SHA-256 | 用途 |
+| --- | --- | ---: | --- | --- |
+| BTA6 原始世界 | [Original.BTA.mcworld](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Original.BTA.mcworld) | 42,367,735 | `355c13aa0129371b0eca3498ce2bcb4a548e3db5f459d828058841727536527f` | 原脚本首次转换，与 Git 树中 5c95a9d1 开头的世界分开使用 |
+| BTA6 双语 | [ZH+EN.BTA.mcworld](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZH%2BEN.BTA.mcworld) | 42,493,606 | `79ff4bcf420591a181702dec6f45f61199791d42f36876b62e1c733a0c695520` | 原脚本配中英历史译文，供双语回填 |
+| BTA6 仅中文 | [ZHOnly.BTA.mcworld](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZHOnly.BTA.mcworld) | 42,435,063 | `00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de` | 原脚本配中文历史译文，供仅中文回填 |
+| BTA6 FULL | [FULL.BTA6.mcworld](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/FULL.BTA6.mcworld) | 43,835,205 | `9e9f09b1edcd0d432db0428bed54c932d2fa09db28872b44960ddc7d5a96c62e` | 已转换产物，供 #205 对照，不能替代原包 |
+| 载具工坊 | [ADDON_Build-Your-Vehicle.mcaddon](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ADDON_Build-Your-Vehicle.mcaddon) | 5,789,864 | `4c2e480aa8ed5d7e47a8c84ed65ad7024925dceeae81c21328dc455a6fc981ad` | #171 教程面板及输入设备切换 |
+| 空岛生存 | [WORLD_.mcworld](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/WORLD_.mcworld) | 2,400,807 | `94af670300e2b0cb645c4a4d332940eda14209a223d76d46be1a080e262e92d5` | #220 首次进服提示，按哈希识别原世界，勿使用树内两字节占位文件 |
+| 音乐播放器 | [Music-Player-v0.61.mcaddon](https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Music-Player-v0.61.mcaddon) | 164,375 | `3aede969444239845c75b18559f678fe35c1d7c8d1ae9e5ca026430655394022` | #223 DDUI 动态提示及下拉选项 |
+
+#205 的早期整包 `3bc3cb5f…`、`14e73bc5…` 仍未找回。现有 FULL 的结果不能证明早期整包的行为。

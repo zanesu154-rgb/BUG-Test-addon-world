@@ -420,5 +420,140 @@
         }
       }
     }
+  ],
+  "release_assets": [
+    {
+      "id": "sample-bta-original",
+      "name": "BTA6 原始世界",
+      "filename": "Original.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804783872,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Original.BTA.mcworld",
+      "size": 42367735,
+      "sha256": "355c13aa0129371b0eca3498ce2bcb4a548e3db5f459d828058841727536527f",
+      "usage": "原脚本首次转换，与 Git 树中 5c95a9d1 开头的世界分开使用",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-bilingual",
+      "name": "BTA6 双语",
+      "filename": "ZH+EN.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804816724,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZH%2BEN.BTA.mcworld",
+      "size": 42493606,
+      "sha256": "79ff4bcf420591a181702dec6f45f61199791d42f36876b62e1c733a0c695520",
+      "usage": "原脚本配中英历史译文，供双语回填",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-zh",
+      "name": "BTA6 仅中文",
+      "filename": "ZHOnly.BTA.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804783844,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ZHOnly.BTA.mcworld",
+      "size": 42435063,
+      "sha256": "00388f73035f7a7ae3c8ae066838abd5fb3f60824b23602533064dd36d5023de",
+      "usage": "原脚本配中文历史译文，供仅中文回填",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-bta-full",
+      "name": "BTA6 FULL",
+      "filename": "FULL.BTA6.mcworld",
+      "version": "2.7.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 799831720,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/FULL.BTA6.mcworld",
+      "size": 43835205,
+      "sha256": "9e9f09b1edcd0d432db0428bed54c932d2fa09db28872b44960ddc7d5a96c62e",
+      "usage": "已转换产物，供 #205 对照，不能替代原包",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-vehicle",
+      "name": "载具工坊",
+      "filename": "ADDON_Build-Your-Vehicle.mcaddon",
+      "version": "1.0.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 786581661,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/ADDON_Build-Your-Vehicle.mcaddon",
+      "size": 5789864,
+      "sha256": "4c2e480aa8ed5d7e47a8c84ed65ad7024925dceeae81c21328dc455a6fc981ad",
+      "usage": "#171 教程面板及输入设备切换",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-skyblock",
+      "name": "空岛生存",
+      "filename": "WORLD_.mcworld",
+      "version": "1.21.0",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 804647788,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/WORLD_.mcworld",
+      "size": 2400807,
+      "sha256": "94af670300e2b0cb645c4a4d332940eda14209a223d76d46be1a080e262e92d5",
+      "usage": "#220 首次进服提示，按哈希识别原世界，勿使用树内两字节占位文件",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    },
+    {
+      "id": "sample-music",
+      "name": "音乐播放器",
+      "filename": "Music-Player-v0.61.mcaddon",
+      "version": "1.0.61",
+      "version_source": "manifest.header.version",
+      "repo": "zanesu154-rgb/BUG-Test-addon-world",
+      "tag": "Sample",
+      "asset_id": 813146961,
+      "download_url": "https://github.com/zanesu154-rgb/BUG-Test-addon-world/releases/download/Sample/Music-Player-v0.61.mcaddon",
+      "size": 164375,
+      "sha256": "3aede969444239845c75b18559f678fe35c1d7c8d1ae9e5ca026430655394022",
+      "usage": "#223 DDUI 动态提示及下拉选项",
+      "verification": {
+        "sha256": "PASS",
+        "conversion": "UNCOVERED",
+        "minecraft-in-game": "UNCOVERED"
+      }
+    }
   ]
 }

@@ -1,0 +1,144 @@
+[
+  {
+    "name": "超维",
+    "filename": "TEMPLATE_Diversity_v1.0.11.mctemplate",
+    "source_filename": "Diversity (world_template).mctemplate",
+    "sha256": "62628cb048a1410b2c3f02327ee05573267940dca3e0b98de84754024912d0e6",
+    "size": 23850325,
+    "issues": [
+      437,
+      443
+    ]
+  },
+  {
+    "name": "攻城",
+    "filename": "ADDON_Sieged-PAT_v2.2.3.mcaddon",
+    "source_filename": "SiegedPAT.mcaddon",
+    "sha256": "f761f2837f51b3bd2d9106941eda92dd7780e9ef8618976296be9af1e9c5f918",
+    "size": 47916262,
+    "issues": [
+      428,
+      436,
+      437
+    ]
+  },
+  {
+    "name": "Canopy",
+    "filename": "ADDON_Canopy_v1.6.4.mcaddon",
+    "source_filename": "Canopy-v1.6.4.mcaddon",
+    "sha256": "33033295435b6fd9a7383651805e45f542ff29aaa01422dfb683cec8dbbf841f",
+    "size": 580356,
+    "issues": [
+      438,
+      440
+    ]
+  },
+  {
+    "name": "逃离波聪",
+    "filename": "WORLD_Escape-From-Pocong_EN.mcworld",
+    "source_filename": "Escape_from_Pocong_English.mcworld",
+    "sha256": "0d62c425f68ada3f84424696f83cb1cd21bcbd15ded7fe7ba14804d82bd560ab",
+    "size": 8039706,
+    "issues": [
+      429
+    ]
+  },
+  {
+    "name": "种子地图",
+    "filename": "ADDON_Voxen-Seed-Map_v1.0.1.mcaddon",
+    "source_filename": "Seed_Map.mcaddon",
+    "sha256": "3ae5a844d5b574b02f8e3a7a78bf477dd801b98e91cd92f313bac12a80599900",
+    "size": 2374952,
+    "issues": [
+      430,
+      431,
+      432
+    ]
+  },
+  {
+    "name": "Lootr",
+    "filename": "ADDON_Lootr_v0.7.mcaddon",
+    "source_filename": "Lootr-Addon-V.0.7.mcaddon",
+    "sha256": "970c6179aa6942ab9e533c55868a7fdabe3c81245d456267e5bf0a26d1aade28",
+    "size": 222395,
+    "issues": [
+      430,
+      437
+    ]
+  },
+  {
+    "name": "月曾在此",
+    "filename": "ADDON_No-Moon_v1.2.1.mcaddon",
+    "source_filename": "no_moon-1.2.1.mcaddon",
+    "sha256": "680d567b026109995b9f0de498f73e18413aa88e3b1323fa1e36db24b65227a9",
+    "size": 102148031,
+    "issues": [
+      432,
+      433,
+      437
+    ]
+  },
+  {
+    "name": "神秘遗物",
+    "filename": "ADDON_Project-Enigmatic_BP1.0.219-RP1.0.98.mcaddon",
+    "source_filename": "Project_enigmactic_atualizado.mcaddon",
+    "sha256": "6d477aa03ca5936c4b7f6a342751f0a205c0c514a6034be7c3046bcc2b7f2195",
+    "size": 5998022,
+    "issues": [
+      435,
+      436
+    ]
+  },
+  {
+    "name": "遗落之旅",
+    "filename": "ADDON_Forsaken-Odyssey_v1.19.8.mcaddon",
+    "source_filename": "Forsaken-Odyssey-v1.19.8.mcaddon",
+    "sha256": "77b5618713f27ef3af8ed43d64f4a46b5390ed1cf3206234c80faf99263721ea",
+    "size": 33436118,
+    "issues": [
+      437,
+      438
+    ]
+  },
+  {
+    "name": "第七代家具",
+    "filename": "ADDON_Monodeco-Gen7_v7.6.3.mcaddon",
+    "source_filename": "monodeco_gen_7_refine_3_v7.6.3_full_inv.mcaddon",
+    "sha256": "447994d94c7befd9b972f485bff1330d8cb78d4e3a6110e309f1251a2cd375ec",
+    "size": 18377229,
+    "issues": [
+      441
+    ]
+  },
+  {
+    "name": "微软谋杀案",
+    "filename": "WORLD_Microsoft-Murder-Mystery_BP1.9.0-RP1.2.0.mcworld",
+    "source_filename": "Microsoft_Murder_Mystery.mcworld",
+    "sha256": "9cb9d8cbfa76dfb95935fe1e63e3eb1e04cbb6a851de0523bc3ba7f196a6e2bb",
+    "size": 14386951,
+    "issues": [
+      439
+    ]
+  },
+  {
+    "name": "自定义附魔台",
+    "filename": "ADDON_TC-SelfEnchant_v1.1.0.mcaddon",
+    "source_filename": "TC_SelfEnchant_v1.1.0.mcaddon",
+    "sha256": "736fff72afb9e5d7db43ed6ba2c9a4b9b13b0ed1841b6a273911561ad962a7ee",
+    "size": 370496,
+    "issues": [
+      434
+    ]
+  },
+  {
+    "name": "更好的生物群系",
+    "filename": "ADDON_Better-Biomes_v1.0.0.mcaddon",
+    "source_filename": "Better-Biomes.mcaddon",
+    "sha256": "a0f867873f6f4c060b9ac52b9534c42bf770d1ed6ca93f007549800463421590",
+    "size": 7500982,
+    "issues": [
+      437,
+      441
+    ]
+  }
+]
